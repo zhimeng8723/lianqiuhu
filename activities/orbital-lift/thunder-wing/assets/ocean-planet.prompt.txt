@@ -1,0 +1,12 @@
+Asset: ocean-planet.webp
+Generation mode: built-in image_gen tool, 2026-10-23.
+Original output: 1774x887 PNG. Final: 2048x1024 WebP, quality 80, 455788 bytes.
+Purpose: original equirectangular ocean-planet albedo; lighting and atmosphere are rendered in realtime.
+
+Final prompt:
+Use case: stylized-concept
+Asset type: physically plausible photorealistic equirectangular 2:1 albedo texture for mapping onto a spherical ocean planet in a high-quality realtime space combat game.
+Primary request: Create a flat rectangular global satellite-color surface map of an original Earth-like ocean planet. Extremely convincing orbital photography detail: broad deep navy and cobalt-blue oceans with subtle turquoise shallow coastal waters; irregular, naturally shaped dark forest-green and rocky brown continents and islands with finely detailed coastlines, mountain chains, varied terrain and arid zones; elegant high-altitude thin white and pale gray wispy atmospheric cloud bands with multiple detailed cyclonic spiral cloud systems and broken translucent cloud cover. Include small pale polar ice regions at the very top and bottom edges. This is an albedo/color texture, with even sunlight everywhere and no shadows cast by a sun or terminator.
+Projection/composition: a FLAT 2D rectangular texture map, full-bleed equirectangular latitude-longitude projection, exactly 2:1 aspect ratio, 2048 by 1024 pixels. Content fills the entire image edge-to-edge. Left and right boundaries should match seamlessly; top and bottom polar regions compressed naturally as in equirectangular mapping. The oceans occupy about 75 percent; dark natural continents about 25 percent. Do not copy recognizable Earth continents exactly. Cloud spirals should be finely structured and photographic, not cartoon swirls or disconnected giant white blobs.
+Style: premium scientific satellite composite, photorealistic physically plausible surface detail with restrained natural colors, realistic multi-scale terrain and cloud patterns, readable from orbital distance.
+Constraints: NO rendered sphere, NO globe silhouette, NO planet against a background, NO 3D perspective, NO lighting gradient, NO shadow hemisphere, NO day-night boundary, NO atmospheric rim glow, NO outer space, NO stars, NO nebula, NO spacecraft, NO UI, NO grid lines, NO text, NO labels, NO logos, NO watermark. Only the flat seamless planetary albedo map, uniform global exposure.

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff5e7">
+  <meta name="description" content="一只小黑猫，一只小白鼠，一起下一盘可爱的双人五子棋。">
+  <title>猫鼠五子棋 · 一起下盘棋吧</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="multiplayer/lobby.css">
+  <script src="game-core.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-paw" viewBox="0 0 48 48"><ellipse cx="12" cy="14" rx="5" ry="7" transform="rotate(-25 12 14)"/><ellipse cx="23" cy="9" rx="5" ry="7"/><ellipse cx="34" cy="13" rx="5" ry="7" transform="rotate(25 34 13)"/><ellipse cx="41" cy="24" rx="4" ry="6" transform="rotate(35 41 24)"/><path d="M9 34c0-7 9-17 16-17s16 12 16 18c0 11-12 5-16 5S9 45 9 34Z"/></symbol>
+    <symbol id="icon-sound" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4V4Z" fill="currentColor" stroke-linejoin="round"/><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="icon-muted" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4V4Z" fill="currentColor" stroke-linejoin="round"/><path d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="icon-undo" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M4 10h11a6 6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-restart" viewBox="0 0 24 24"><path d="M20 8a8 8 0 1 0 0 9M20 3v6h-6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-sprig" viewBox="0 0 60 60"><path d="M14 49c14-9 24-24 29-40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><ellipse cx="18" cy="34" rx="8" ry="13" transform="rotate(-45 18 34)"/><ellipse cx="39" cy="33" rx="8" ry="13" transform="rotate(55 39 33)"/><ellipse cx="32" cy="13" rx="7" ry="12" transform="rotate(-30 32 13)"/></symbol>
+  </svg>
+
+  <section id="orientation-notice" class="orientation-notice" role="status" aria-labelledby="orientation-title" hidden>
+    <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="25" y="11" width="30" height="58" rx="6"/><path d="M36 61h8M12 35a29 29 0 0 1 14-22M12 22v13h13M68 45a29 29 0 0 1-14 22M68 58V45H55"/></svg>
+    <h2 id="orientation-title">请竖屏游玩</h2>
+    <p>把手机转回竖屏，继续这盘棋</p>
+  </section>
+
+  <div class="background-paws" aria-hidden="true"><svg><use href="#icon-paw"/></svg><svg><use href="#icon-paw"/></svg><svg><use href="#icon-paw"/></svg><svg><use href="#icon-paw"/></svg></div>
+
+  <div class="game-shell">
+    <header class="page-header">
+      <div class="title-row"><svg class="sprig" aria-hidden="true"><use href="#icon-sprig"/></svg><h1>猫鼠五子棋</h1><svg class="sprig sprig-right" aria-hidden="true"><use href="#icon-sprig"/></svg></div>
+      <button id="sound-toggle" class="sound-toggle" type="button" aria-label="关闭音效" aria-pressed="true" title="关闭音效"><svg aria-hidden="true"><use href="#icon-sound"/></svg></button>
+    </header>
+
+    <nav class="mode-switch" aria-label="对战方式">
+      <button id="mode-online" class="is-selected" type="button" aria-pressed="true">联机对战</button>
+      <button id="mode-local" type="button" aria-pressed="false">同屏双人</button>
+    </nav>
+
+    <section id="online-panel" class="online-panel" aria-label="联机对战大厅">
+      <div class="lobby-heading"><div class="lobby-mascots" aria-hidden="true"><img src="assets/cat.webp" alt=""><span>VS</span><img src="assets/mouse.webp" alt=""></div><p class="lobby-eyebrow">一人一边，快乐连线</p><h2>和朋友下一盘</h2><p>小黑猫与小白鼠，隔着屏幕也能相遇</p></div>
+      <div id="connect-view" class="lobby-connect">
+        <label for="player-name">你的昵称</label><input id="player-name" maxlength="16" value="猫鼠玩家" autocomplete="nickname" placeholder="朋友会看到这个名字">
+        <button id="connect-online" class="lobby-primary" type="button">进入对战大厅 <span aria-hidden="true">↗</span></button>
+        <p class="connection-hint">取个昵称，即可以游客身份创建或加入房间</p>
+      </div>
+      <div id="lobby-view" hidden>
+        <div class="lobby-entry-actions"><button id="create-room" class="lobby-primary" type="button">创建一个房间</button><div class="join-code"><label for="room-code">加入朋友的房间</label><div><input id="room-code" maxlength="20" autocomplete="off" placeholder="输入房间号"><button id="join-room" class="lobby-secondary" type="button">加入</button></div></div></div>
+        <div class="rooms-heading"><h3>正在等朋友的小房间</h3><button id="refresh-rooms" class="text-button" type="button">刷新房间</button></div>
+        <div id="room-list" class="room-list" aria-live="polite"><p class="room-empty">还没有房间，创建一个等朋友来吧</p></div>
+      </div>
+      <div id="room-view" hidden>
+        <div class="room-heading"><div><span>把房间号告诉朋友</span><strong id="current-room-code">—</strong></div><button id="leave-room" class="text-button" type="button">离开房间</button></div>
+        <div id="room-members" class="room-members"></div>
+        <p id="room-guidance" class="room-guidance">等待另一位小伙伴加入</p>
+        <div class="room-actions"><button id="ready-online" class="lobby-secondary" type="button">准备好了</button><button id="start-online" class="lobby-primary" type="button" disabled>开始对战</button></div>
+      </div>
+      <p id="online-status" class="online-status" role="status" aria-live="polite">房主执猫先手，加入者执鼠后手</p>
+      <div class="lobby-footnote"><span>两人房间</span><i>·</i><span>双方准备后开局</span><i>·</i><span>华为联机对战</span></div>
+    </section>
+
+    <div id="match-topbar" class="match-topbar" hidden><span id="match-room-info"></span><button id="leave-match" class="text-button" type="button">返回大厅</button></div>
+    <main id="game-layout" class="game-layout" hidden>
+      <section class="board-section" aria-label="五子棋棋盘">
+        <div class="board-wrap">
+          <div class="mascot mascot-cat" aria-hidden="true"><img src="assets/cat.webp" alt="" draggable="false"><i class="little-paw paw-left"></i><i class="little-paw paw-right"></i><span class="excitement">〃</span></div>
+          <div class="board-frame">
+            <div class="board-surface">
+              <svg id="board-lines" class="board-lines" viewBox="0 0 1500 1500" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div id="board" class="board" role="grid" aria-label="15 行 15 列五子棋棋盘，方向键移动，回车落子" aria-rowcount="15" aria-colcount="15"></div>
+            </div>
+          </div>
+          <div class="mascot mascot-mouse" aria-hidden="true"><img src="assets/mouse.webp" alt="" draggable="false"><i class="little-paw paw-left"></i><i class="little-paw paw-right"></i><span class="excitement">〃</span></div>
+        </div>
+        <p class="board-caption"><span class="caption-dot"></span><span id="board-caption">小黑猫先手，点击棋盘交点落子</span><span id="move-counter" class="move-counter">第 1 手</span></p>
+      </section>
+
+      <aside class="game-sidebar" aria-label="对局信息">
+        <div id="turn-banner" class="turn-banner" role="status" aria-live="polite"><svg aria-hidden="true"><use href="#icon-paw"/></svg><span id="turn-text">轮到小黑猫</span></div>
+        <div class="players">
+          <article id="player-cat" class="player-card is-active" aria-label="玩家一，小黑猫，当前回合">
+            <div class="avatar"><img src="assets/cat.webp" alt="小黑猫" draggable="false"></div><div class="player-info"><h2>小黑猫</h2><span class="player-label">玩家一 · 先手</span><p><span id="cat-count">0</span> 枚小猫已就位</p></div><span class="active-dot" aria-hidden="true"></span>
+          </article>
+          <div class="versus" aria-hidden="true"><span></span><b>VS</b><span></span></div>
+          <article id="player-mouse" class="player-card" aria-label="玩家二，小白鼠，等待回合">
+            <div class="avatar"><img src="assets/mouse.webp" alt="小白鼠" draggable="false"></div><div class="player-info"><h2>小白鼠</h2><span class="player-label">玩家二 · 后手</span><p><span id="mouse-count">0</span> 枚小鼠已就位</p></div><span class="active-dot" aria-hidden="true"></span>
+          </article>
+        </div>
+        <div class="actions"><button id="undo-button" class="action-button undo-button" type="button" disabled><svg aria-hidden="true"><use href="#icon-undo"/></svg>悔棋</button><button id="restart-button" class="action-button restart-button" type="button"><svg aria-hidden="true"><use href="#icon-restart"/></svg>重新开始</button></div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="game-dialog" class="game-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <div class="dialog-content"><div id="dialog-picture" class="dialog-picture" aria-hidden="true"></div><p id="dialog-eyebrow" class="dialog-eyebrow">再来一场小小的较量</p><h2 id="dialog-title">重新开始吗？</h2><p id="dialog-description">这一盘会清空，小黑猫重新先手。</p><div class="dialog-actions"><button id="dialog-cancel" class="dialog-secondary" type="button">继续这盘</button><button id="dialog-confirm" class="dialog-primary" type="button">重新开始</button></div></div>
+  </dialog>
+  <dialog id="online-dialog" class="game-dialog" aria-labelledby="online-dialog-title" aria-describedby="online-dialog-description"><div class="dialog-content"><div class="dialog-picture" aria-hidden="true"><img src="assets/cat.webp" alt=""><img src="assets/mouse.webp" alt=""></div><h2 id="online-dialog-title">对方想悔棋</h2><p id="online-dialog-description">同意后，双方棋盘会一起退回一步。</p><div class="dialog-actions"><button id="online-dialog-no" class="dialog-secondary" type="button">暂时不了</button><button id="online-dialog-yes" class="dialog-primary" type="button">同意</button></div></div></dialog>
+  <noscript><p class="noscript">请开启浏览器的 JavaScript，即可与朋友一起下棋。</p></noscript>
+
+</body>
+</html>

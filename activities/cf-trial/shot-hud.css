@@ -1,0 +1,189 @@
+/* 开火瞬间暖金色枪焰反光边缘 */
+.cf-muzzle-glow {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at 55% 96%, rgba(255, 186, 74, 0.34), rgba(255, 128, 36, 0.08) 38%, transparent 66%);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* 弹簧动态准星（高对比描边 + 中心微点，在强光石板与暗建筑前都锐利清晰） */
+.cf-crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  --gap: 7px;
+}
+.cf-crosshair i {
+  position: absolute;
+  background: #ccffeb;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.78);
+}
+.cf-crosshair b {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  left: -1px;
+  top: -1px;
+  border-radius: 50%;
+  background: #e8ffde;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.85);
+}
+.cf-crosshair i:nth-child(1) { width: 2px; height: 6px; left: -1px; bottom: var(--gap); }
+.cf-crosshair i:nth-child(2) { width: 2px; height: 6px; left: -1px; top: var(--gap); }
+.cf-crosshair i:nth-child(3) { height: 2px; width: 6px; top: -1px; right: var(--gap); }
+.cf-crosshair i:nth-child(4) { height: 2px; width: 6px; top: -1px; left: var(--gap); }
+.cf-crosshair.ads i { opacity: 0.42; }
+.cf-crosshair.optic i { display: none; }
+
+/* 每次命中强制重触的四线高能命中反馈叉 */
+.cf-hitmarker {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  --hm-gap: 6px;
+  --hm-len: 11px;
+  --hm-thick: 2.5px;
+  --hm-color: #ffffff;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.cf-hitmarker.pop {
+  animation: cf-hit-pop 0.16s cubic-bezier(0.18, 0.92, 0.32, 1.15);
+}
+.cf-hitmarker i {
+  position: absolute;
+  background: var(--hm-color);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.9), 0 0 10px var(--hm-color);
+}
+.cf-hitmarker i:nth-child(1) { width: var(--hm-thick); height: var(--hm-len); left: calc(var(--hm-thick) / -2); bottom: var(--hm-gap); }
+.cf-hitmarker i:nth-child(2) { width: var(--hm-thick); height: var(--hm-len); left: calc(var(--hm-thick) / -2); top: var(--hm-gap); }
+.cf-hitmarker i:nth-child(3) { height: var(--hm-thick); width: var(--hm-len); top: calc(var(--hm-thick) / -2); right: var(--hm-gap); }
+.cf-hitmarker i:nth-child(4) { height: var(--hm-thick); width: var(--hm-len); top: calc(var(--hm-thick) / -2); left: var(--hm-gap); }
+.cf-hitmarker.head {
+  --hm-color: #ffbc2e;
+  --hm-len: 15px;
+  --hm-thick: 3px;
+  --hm-gap: 7px;
+}
+.cf-hitmarker.kill {
+  --hm-color: #ff3528;
+  --hm-len: 17px;
+  --hm-thick: 3.2px;
+  --hm-gap: 8px;
+}
+.cf-hitmarker.kill.head {
+  --hm-color: #ffd038;
+  --hm-len: 19px;
+}
+@keyframes cf-hit-pop {
+  0% { transform: translate(-50%, -50%) rotate(45deg) scale(1.75); opacity: 1; }
+  100% { transform: translate(-50%, -50%) rotate(45deg) scale(1); opacity: 0.95; }
+}
+
+/* 枪械命中浮动伤害数值 */
+.cf-dmg-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.cf-dmg-num {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  --dx: 22px;
+  --dy: -22px;
+  font-family: 'DIN Alternate', 'Bahnschrift', 'Segoe UI', system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.96),
+    0 0 8px rgba(0, 0, 0, 0.72);
+  transform: translate(var(--dx), var(--dy));
+  will-change: transform, opacity;
+  user-select: none;
+}
+.cf-dmg-num.head {
+  color: #ffd24a;
+  font-size: 20px;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.96),
+    0 0 10px rgba(255, 196, 46, 0.65);
+}
+.cf-dmg-num.kill {
+  color: #ff4d3d;
+  font-size: 22px;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.98),
+    0 0 12px rgba(255, 62, 48, 0.72);
+}
+.cf-dmg-num.kill.head {
+  color: #ffd644;
+  font-size: 23px;
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.98),
+    0 0 12px rgba(255, 198, 42, 0.8);
+}
+.cf-dmg-num.pop {
+  animation: cf-dmg-float 0.68s cubic-bezier(0.16, 0.88, 0.3, 1) forwards;
+}
+@keyframes cf-dmg-float {
+  0% {
+    transform: translate(var(--dx), var(--dy)) scale(1.38);
+    opacity: 1;
+  }
+  20% {
+    transform: translate(var(--dx), calc(var(--dy) - 8px)) scale(1);
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate(var(--dx), calc(var(--dy) - 28px)) scale(0.94);
+    opacity: 0;
+  }
+}
+
+/* AWM 狙击开镜遮罩 */
+.cf-scope {
+  position: absolute;
+  inset: 0;
+  --lens-radius: 46vmin;
+  background:
+    radial-gradient(circle, #ff6d3f 0 1px, transparent 2px),
+    linear-gradient(#161919, #161919) center / 1px 100% no-repeat,
+    linear-gradient(#161919, #161919) center / 100% 1px no-repeat,
+    radial-gradient(circle, transparent 28vmin, rgba(7,17,19,0.18) 40vmin,
+      rgba(7,13,17,0.68) 45vmin, #0c1012 var(--lens-radius), #040608 47vmin);
+}
+.cf-scope::before,
+.cf-scope::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.cf-scope::before {
+  width: calc(2 * var(--lens-radius));
+  height: calc(2 * var(--lens-radius));
+  border: 1px solid #364443;
+  border-radius: 50%;
+  box-shadow: inset 0 0 3vmin #122122, 0 0 0 3px #070909, 0 0 0 4px #282c2b;
+}
+.cf-scope::after {
+  width: 36vmin;
+  height: 1.3vmin;
+  background: repeating-linear-gradient(90deg, #131b1c 0 1px, transparent 1px 3vmin);
+  mask-image: linear-gradient(90deg, black 43%, transparent 48% 52%, black 57%);
+}

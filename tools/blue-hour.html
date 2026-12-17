@@ -1,0 +1,158 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>练秋湖 · 蓝调时刻</title>
+<style>html,body,canvas{margin:0;width:100%;height:100%;display:block;overflow:hidden;background:#121c31}</style>
+<canvas id="lake"></canvas>
+<script src="../assets/renderer.js"></script>
+<script src="../assets/district-light.js"></script>
+<script src="../activities/sakura-town/runtime/assets/park-art.js"></script>
+<script src="../assets/spatial-lod.js"></script>
+<script src="../assets/render-settings.js"></script>
+<script src="../assets/lake-shaders.js"></script>
+<script src="../assets/lake-post.js"></script>
+<script src="../assets/webgpu.js"></script>
+<script src="../assets/urban-quarter.js"></script>
+<script src="../assets/plan.js"></script>
+<script src="../assets/architecture.js"></script>
+<script src="../assets/plaza-station.js"></script>
+<script src="../assets/station-halls.js"></script>
+<script src="../assets/fountain-court.js"></script>
+<script src="../assets/island.js"></script>
+<script src="../assets/campus.js"></script>
+<script>
+"use strict";
+// Each key is [map x, altitude in metres, map z]. Cuts use the 30 fps clock.
+const shots = [
+  {start:0, eye:[[1235,74,689],[962,42,612]], aim:[[942,6,608],[728,8,557]], zoom:1.30},
+  {start:148, eye:[[438,52,477],[473,49,484]], aim:[[447,9,615],[451,9,616]], zoom:1.65},
+  {start:216, eye:[[1226,6.6,610],[1251,6.3,604]], aim:[[1275,4.8,512],[1280,4.7,512]], zoom:2.98},
+  // Track southeast across the water toward the existing B1 facade, with B15 on the right.
+  {start:277, eye:[[1298,12.85,529],[1315,12.3,549]], aim:[[1377,5.25,562],[1392,5.1,575]], zoom:1.77, trainStart:100},
+  {start:404, eye:[[366,48,554],[384,48,548]], aim:[[528,19,649],[544,20,655]], zoom:2.12},
+  {start:473, eye:[[1416,48,694],[1494,76,790]], aim:[[1348,8,627],[1369,7,669]], zoom:1.24}
+];
+let engine;
+const daylight=new URLSearchParams(location.search).has("daylight");
+const railStart = Campus.stops[0].offset;
+async function renderFrame(frame) {
+  const i = shots.findLastIndex(s => s.start <= frame);
+  const shot = shots[i], end = shots[i+1]?.start ?? 608;
+  const t = (frame-shot.start)/(end-shot.start-1);
+  function point([a,b]) {
+    const p = a.map((x,j) => x+(b[j]-x)*t);
+    const [x,z] = Campus.mapPoint([p[0],p[2]]);
+    return [x,p[1],z];
+  }
+  const eye=point(shot.eye), aim=point(shot.aim);
+  const [dx,dy,dz]=aim.map((x,j)=>x-eye[j]);
+  const cam={eye, yaw:Math.atan2(dx,-dz), pitch:Math.atan2(dy,Math.hypot(dx,dz)), zoom:shot.zoom, dusk:daylight?0:1};
+  const time=frame/30;
+  // The cut to B1 picks up the train farther along the same lakeside track.
+  const trainOffset=shot.trainStart === undefined ? -100+time*8 : shot.trainStart+(frame-shot.start)/30*8;
+  const cars=Array.from({length:4},(_,j)=>Campus.trainPoint(railStart+trainOffset-j*11.65));
+  if(frame===shot.start) engine.reset();
+  const samples=daylight ? (frame===shot.start?6:2) : 1;
+  for(let sample=0;sample<samples;sample++) await engine.firstFrame(cam,cars,time);
+}
+function blueHourLighting(){
+  // Set the blue-hour exposure and the illuminated trim for the film only.
+  LakeShaders.scene=LakeShaders.scene
+    .replace("vec3f(.25,.27,.35)", "vec3f(.073,.095,.165)")
+    .replace("vec3f(.9,.31,.075)", "vec3f(.14,.062,.04)")
+    .replace("vec3f(.06,.093,.19)", "vec3f(.022,.039,.10)")
+    .replace("vec3f(.44,.35,.34)", "vec3f(.105,.100,.16)")
+    .replace("pow(alignment,28.)*.38", "pow(alignment,28.)*.082")
+    .replace("vec3f(.51,.258,.076)*smoothstep(.56,.9,bay)", "vec3f(1.35,.60,.20)*(.018+.92*smoothstep(.46,.87,bay))*(.30+.70*smoothstep(.015,.13,fract(uv.x/1.7)))*(.62+.38*noise(uv*vec2f(.51,1.12)))")
+    .replace("vec3f(.9,.48,.19)", "vec3f(2.3,1.05,.33)")
+    .replace("vec3f(.018,.095,.105)", "vec3f(.028,.048,.085)")
+    .replace("let F=.0204+.9796", "let F=.085+.915")
+    .replace(")*.066;", ")*.098;")
+    .replace("max(distance-18.,0.)*(.00012+.00028", "max(distance-48.,0.)*(.0019+.00028")
+    .replace("let fog=fogAmount(distance(eye,w),w.y);", `
+      if(id==1||id==5){ambient*=vec3f(.48,.47,.69);direct*=.62;}
+      if(v.instance==0u && !glass && abs(n.y)<.36 && w.y>1. && (id==0||id==3||id==9||id==11)){
+        let phase=fract(uv.x/7.4);
+        let wash=pow(max(0.,1.-2.*abs(phase-.5)),4.)*exp(-min(w.y,28.)*.10);
+        direct+=wash*a*vec3f(1.65,.53,.14);
+      }
+      if(glass){direct*=1.-.45*smoothstep(100.,310.,distance(eye,w));}
+      let bridge=w.xz-vec2f(27.95,16.3);
+      if(w.y>8.5 && n.y<.82 && abs(dot(bridge,vec2f(.887,.462)))<10. && abs(dot(bridge,vec2f(.462,-.887)))<47.){
+        direct+=vec3f(.022,.23,.69)*(.4+.6*a);
+      }
+      let fog=fogAmount(distance(eye,w),w.y);`);
+}
+function detailDaylightCrown(mesh,x,base,z,height,kind,color) {
+  if(kind==="cypress") return;
+  const phase=x*1.33+z*.61;
+  for(let i=0;i<15;i++){
+    const angle=phase+i*2.4;
+    const level=i/15, width=.32*(1.-level*.62);
+    const radius=height*(.085+.045*(.5+.5*Math.sin(angle*3.1)));
+    const tip=[x+height*width*Math.cos(angle),base+height*(.57+.45*level),z+height*width*Math.sin(angle)];
+    mesh.ellipsoid(...tip,radius*1.23,radius*.93,radius,color,5,7,4);
+    if(i<4) mesh.beam([x,base+height*.38,z],tip,height*.016,0x796850,5,.38);
+  }
+}
+function prepareDaylight(scene) {
+  // Frame the flat Qingpu horizon with belts of trees beyond the modelled campus.
+  let seed=23;
+  const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+  const greens=[0x465c43,0x546c4d,0x64784f,0x516b53,0x70815a];
+  const island=VipIsland.create(Campus.mapPoint);
+  for(let i=0;i<86;i++){
+    const u=(rand()-.5)*53, v=-30.5+1.65*Math.sin(u*.35)+rand()*1.5;
+    if(Math.abs(u)<3.8 || Math.sin(u*.54)<-.55) continue;
+    const [x,z]=island.point(u,v), height=.38+rand()*.53;
+    scene.solid.ellipsoid(x,Campus.ground(x,z)+height*.3,z,height*.97,height*.62,height*.9,greens[i%greens.length],5,7,4);
+  }
+  for(let i=0;i<3500;i++){
+    const angle=rand()*2*Math.PI, row=rand();
+    const r=1+.62*row+.025*Math.sin(angle*17);
+    const x=Math.cos(angle)*1030*r, z=Math.sin(angle)*515*r;
+    const radius=4+rand()*9, height=7+rand()*13;
+    scene.solid.ellipsoid(x,height*.56+1,z,radius,height*.49,radius*(.68+rand()*.4),greens[i%greens.length],5,7,4);
+  }
+  LakeShaders.scene=LakeShaders.scene
+    .replace("let n=waveNormal(p.xz+vec2f(.82,-.57)*noise(p.xz*.22)*1.3,f.settings.x,foot);","let rippleScale=mix(1.,2.1,smoothstep(10.,60.,f.cam.eye.y));let n=waveNormal((p.xz+vec2f(.82,-.57)*noise(p.xz*.22)*1.3)*rippleScale,f.settings.x,foot*rippleScale);")
+    .replace("glint*F*2.8", "glint*F*1.3")
+    .replace("let fog=fogAmount(distance(eye,w),w.y);", `
+      if(id==13 && w.y<4.0){
+        let grey=dot(a,vec3f(.21,.72,.07));
+        let weathered=mix(a,vec3f(grey),.46)/max(a,vec3f(.002));
+        let wet=mix(.58,1.,smoothstep(.04,.68,w.y));
+        direct*=weathered*wet;ambient*=weathered*wet;
+      }
+      if(w.y>5. && distance(w.xz,vec2f(-389.6,30.1))<42. && n.y>.35 && v.tint.r>1.22*v.tint.g){direct*=.77;ambient*=.92;}
+      if(id==5){
+        let fleck=noise(w.xz*6.4+w.y*.91);
+        direct*=.78+.42*fleck;ambient*=.80+.27*fleck;
+      }
+      if(id==3 && v.instance==0u && abs(n.y)<.1 && (distance(v.tint.rgb,vec3f(.608,.667,.631))<.007 || distance(v.tint.rgb,vec3f(.663,.686,.624))<.007 || distance(v.tint.rgb,vec3f(.643,.667,.647))<.007)){
+        let bay=fract(uv/vec2f(3.8,3.2));let e=fwidth(uv)/vec2f(3.8,3.2);
+        let pane=smoothstep(.12-e.x,.12+e.x,bay.x)*(1.-smoothstep(.86-e.x,.86+e.x,bay.x))*smoothstep(.24-e.y,.24+e.y,bay.y)*(1.-smoothstep(.82-e.y,.82+e.y,bay.y));
+        direct*=1.-.74*pane;ambient*=1.-.45*pane;
+      }
+      if(id==1){
+        let grass=.82+.12*noise(w.xz*.15)+.08*noise(w.xz*.90);
+        direct*=vec3f(.80,.78,.76)*grass;ambient*=vec3f(.83,.84,.82)*grass;
+      }
+      let dist=distance(eye,w);
+      let fog=max(fogAmount(dist,w.y),.55*(1.-exp(-max(dist-440.,0.)*.00089)));`)
+    .replace("mix(direct,horizon(-view),fog)", "mix(direct,mix(horizon(-view),vec3f(.33,.43,.52),.58),fog)")
+    .replace("vec3f(.018,.095,.105)", "vec3f(.027,.077,.082)");
+}
+window.ready=(async()=>{
+  const quality=new URLSearchParams(location.search).get("quality")==="ray" ? "ray" : "high";
+  const settings=LakeRender.controller("WebGPU",quality,false);
+  if(daylight){
+    document.title="练秋湖 · 晴日漫游";
+    // Render at the capture viewport's native resolution, including native reflections.
+    settings.size=canvas=>[canvas.clientWidth,canvas.clientHeight];
+    Object.assign(settings.tier,{reflection:1,shadow:4096,foliage:450,farErrorPixels:230/450});
+  }else blueHourLighting();
+  const scene=Campus.build(daylight ? {detailCrown:detailDaylightCrown} : undefined);
+  if(daylight) prepareDaylight(scene);
+  engine=await LakeGPU.create(lake,LakeRender.prepare(scene),settings,m=>{throw Error(m)});
+})();
+</script>

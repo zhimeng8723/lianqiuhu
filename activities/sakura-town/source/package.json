@@ -1,0 +1,8 @@
+{
+  "name": "sakura-lanterns-district-d",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.cjs" },
+  "dependencies": { "three": "0.180.0", "@pixiv/three-vrm": "3.4.0" },
+  "devDependencies": { "vite": "6.4.3" }
+}

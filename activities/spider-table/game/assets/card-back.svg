@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 220" fill="none">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="160" y2="220" gradientUnits="userSpaceOnUse"><stop stop-color="#382743"/><stop offset=".4" stop-color="#15111e"/><stop offset="1" stop-color="#211628"/></linearGradient>
+    <linearGradient id="gold" x1="22" y1="0" x2="142" y2="218" gradientUnits="userSpaceOnUse"><stop stop-color="#fff0c3"/><stop offset=".3" stop-color="#bc884c"/><stop offset=".57" stop-color="#f6d69b"/><stop offset="1" stop-color="#a37545"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#a57caa" stop-opacity=".25"/><stop offset="1" stop-color="#392846" stop-opacity="0"/></radialGradient>
+    <linearGradient id="moon" x1="62" y1="80" x2="102" y2="143" gradientUnits="userSpaceOnUse"><stop stop-color="#ffedb6"/><stop offset="1" stop-color="#be8c54"/></linearGradient>
+    <path id="star" d="M0-5 1.5-1.5 5 0 1.5 1.5 0 5-1.5 1.5-5 0-1.5-1.5Z" fill="#e7c386"/>
+    <path id="tiny" d="M0-3 .8-.8 3 0 .8.8 0 3-.8.8-3 0-.8-.8Z" fill="#e7c386"/>
+  </defs>
+  <rect x="1.5" y="1.5" width="157" height="217" rx="16" fill="url(#night)" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="8" y="8" width="144" height="204" rx="10" stroke="#9e7b58" stroke-opacity=".52"/>
+  <ellipse cx="80" cy="110" rx="69" ry="94" fill="url(#glow)"/>
+  <path d="M80 19 103 35 129 62 134 101 124 149 103 185 80 200 54 181 29 149 23 111 36 67 57 34 80 19Z" stroke="#d9b57c" stroke-opacity=".48" stroke-width=".8"/>
+  <path d="m57 34 46 1 21 114-70 32M29 149l74 36M36 67l98 34" stroke="#d9b57c" stroke-opacity=".14" stroke-width=".7"/>
+  <path d="M91 77c-27-2-44 15-40 38 4 26 35 36 55 18-23 3-39-15-35-34 2-9 8-16 20-22Z" fill="url(#moon)"/>
+  <path d="M72 85c-13 8-20 24-13 37 6 11 21 17 34 14" stroke="#ffedbb" stroke-opacity=".42" stroke-linecap="round"/>
+  <use href="#star" x="80" y="19"/><use href="#tiny" x="103" y="35"/><use href="#star" x="129" y="62"/><use href="#tiny" x="134" y="101"/><use href="#star" x="124" y="149"/><use href="#tiny" x="103" y="185"/><use href="#star" x="80" y="200"/><use href="#tiny" x="54" y="181"/><use href="#star" x="29" y="149"/><use href="#tiny" x="23" y="111"/><use href="#star" x="36" y="67"/><use href="#tiny" x="57" y="34"/>
+  <use href="#tiny" x="20" y="27"/><use href="#tiny" x="135" y="23"/><use href="#tiny" x="111" y="80"/><use href="#tiny" x="97" y="157"/><use href="#tiny" x="44" y="196"/><use href="#tiny" x="139" y="185"/><use href="#tiny" x="19" y="183"/>
+  <g fill="#dfc28e"><circle cx="65" cy="61" r="1"/><circle cx="100" cy="60" r=".8"/><circle cx="143" cy="130" r="1"/><circle cx="44" cy="89" r=".9"/><circle cx="23" cy="50" r=".8"/><circle cx="112" cy="121" r="1"/><circle cx="74" cy="165" r=".8"/><circle cx="47" cy="162" r=".8"/><circle cx="144" cy="45" r=".7"/><circle cx="17" cy="132" r=".7"/></g>
+  <path d="M13 32V19a6 6 0 0 1 6-6h13M128 13h13a6 6 0 0 1 6 6v13M147 188v13a6 6 0 0 1-6 6h-13M32 207H19a6 6 0 0 1-6-6v-13" stroke="#ead09e" stroke-opacity=".7"/>
+</svg>

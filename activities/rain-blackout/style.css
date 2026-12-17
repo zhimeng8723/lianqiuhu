@@ -1,0 +1,316 @@
+.rb-game {
+  --ice:#79f2fb; --gold:#ffba58; --paper:#e5f4f5; --line:#b4e6ef44;
+  --mono:Consolas,"Microsoft YaHei",monospace; --hurt:0;
+  position:absolute; inset:0; overflow:hidden; color:var(--paper); text-align:left;
+  background:#031119; container-type:size; font:15px/1.45 "Microsoft YaHei",system-ui,sans-serif;
+  isolation:isolate; touch-action:none; -webkit-tap-highlight-color:transparent;
+}
+.rb-game button {background:none; color:inherit; padding:0; font:inherit; letter-spacing:.06em}
+.rb-game button:focus-visible {outline:2px solid var(--ice);outline-offset:3px}
+.rb-game canvas,.rb-menu,.rb-lens,.rb-film,.rb-sheet,.rb-loading,.rb-hud {position:absolute;inset:0;width:100%;height:100%}
+.rb-game canvas {display:block;outline:none;touch-action:none;cursor:crosshair}
+.rb-lens,.rb-hud,.rb-film,.rb-sub {pointer-events:none}
+.rb-lens {background:radial-gradient(ellipse at center,transparent 45%,#00121b73 106%);box-shadow:inset 0 0 15cqh rgba(245,55,28,var(--hurt))}
+.rb-frozen .rb-lens {background:radial-gradient(ellipse at center,transparent 45%,#19ddff70 125%);border:1px solid #a9ffff99}
+.rb-loading {display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 60% 70%,#12303a,#010b12 70%);gap:18px}
+.rb-loading b {font-size:clamp(28px,5cqw,72px);letter-spacing:.17em;transform:skewX(-8deg)}
+.rb-loading p {letter-spacing:.14em;font-size:12px}
+.rb-loading i {width:42cqw;height:2px;background:linear-gradient(90deg,transparent,var(--ice),transparent) 0 0/50% 100% no-repeat #173540;animation:rb-load 1.3s linear infinite}
+@keyframes rb-load {from{background-position:-100% 0}to{background-position:200% 0}}
+.rb-menu {background:linear-gradient(90deg,#000e18ed 0%,#0010199a 30%,transparent 65%),linear-gradient(0deg,#03111eed,transparent 28%)}
+.rb-stamp,.rb-eyebrow,.rb-corner {display:flex;align-items:center;gap:14px;font:600 clamp(11px,1cqw,16px)/1.3 var(--mono);letter-spacing:.14em}
+.rb-menu .rb-stamp,.rb-corner {position:absolute;left:7cqw;top:6cqh}
+.rb-stamp i {width:23px;height:13px;background:repeating-linear-gradient(90deg,var(--gold) 0 5px,transparent 5px 9px);transform:skewX(-23deg)}
+.rb-stamp span {color:#829daa}
+.rb-stamp em {font-style:normal;color:#a9c4cb}
+.rb-corner {left:auto;right:7cqw;top:auto;bottom:6cqh;color:#b6ccd4}
+.rb-eyebrow {color:var(--ice)}
+.rb-eyebrow em,.rb-corner em {display:block;width:3.6cqw;height:1px;background:currentColor}
+.rb-cover {position:absolute;left:7cqw;top:52%;transform:translateY(-50%)}
+.rb-cover h1 {position:relative;font:1000 min(10cqw,16cqh)/1.28 "Microsoft YaHei",sans-serif;letter-spacing:-.055em;transform:skew(-9deg);margin:1.2cqh 0 1.5cqh -.03em;text-shadow:1px 3px 0 #45819366}
+.rb-cover h1 span {color:var(--gold);text-shadow:1px 3px 0 #834428}
+.rb-cover h1:after {content:'';position:absolute;left:-5%;top:62%;height:2.3%;width:112%;transform:rotate(-2deg);background:linear-gradient(90deg,transparent,#001823, #012339 90%,transparent)}
+.rb-cover p,.rb-options p {font-size:clamp(12px,1.24cqw,19px);letter-spacing:.07em;line-height:1.9;color:#c3d7dd}
+.rb-levels {margin:5.6cqh 0 2.5cqh;display:flex;gap:4px}
+.rb-levels button,.rb-links button {font-size:clamp(13px,1.08cqw,18px);padding:8px 0;color:#b3c9ce}
+.rb-levels button {border-bottom:2px solid var(--line);width:32%;background:#00101873}
+.rb-levels button[aria-pressed=true] {color:var(--ice);border-color:currentColor;background:#45899638}
+.rb-levels button:hover,.rb-links button:hover {color:white}
+.rb-game .rb-primary {display:flex;align-items:center;justify-content:space-between;padding:0 1.3em;width:100%;height:clamp(42px,7cqh,70px);color:#101a20;font-weight:800;font-size:clamp(16px,1.54cqw,25px);letter-spacing:.13em;background:var(--gold);clip-path:polygon(0 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%);transition:background .2s}
+.rb-primary b {font-size:1.45em;font-weight:400}
+.rb-game .rb-primary:hover,.rb-game .rb-primary:focus-visible {background:#ffdc91}
+.rb-links,.rb-levels,.rb-cover .rb-primary {width:clamp(240px,24cqw,420px)}
+.rb-links {display:flex;justify-content:space-between;margin-top:1.5cqh}
+.rb-sheet {display:grid;align-items:center;background:linear-gradient(90deg,#000b12fa 4%,#02151dda 42%,#00131b66);backdrop-filter:blur(7px);overflow:auto}
+.rb-pane {padding:6cqh 0;margin-left:8cqw;width:clamp(300px,33cqw,490px)}
+.rb-pane h2 {font-size:clamp(28px,min(4.8cqw,7cqh),74px);font-weight:850;letter-spacing:.04em;margin:3cqh 0 6cqh}
+.rb-pane .rb-links {width:100%}
+.rb-results,.rb-options {margin:-2cqh 0 4cqh}
+.rb-options label {display:flex;align-items:center;justify-content:space-between;gap:10px;margin:1.5cqh 0;font-size:14px}
+.rb-options input {accent-color:var(--gold);margin:0;cursor:pointer}
+.rb-options input[type=range] {flex:1;min-width:90px;margin-left:auto}
+.rb-options input[type=checkbox] {width:18px;height:18px}
+.rb-options output {text-align:right;width:44px;font:14px var(--mono);color:var(--ice)}
+.rb-options p {font-size:13px;line-height:1.7;letter-spacing:0;border-top:1px solid var(--line);padding-top:1.2cqh;margin-top:1.2cqh}
+.rb-results {font:16px/2 var(--mono)}
+.rb-results strong {float:right;color:var(--gold);font:bold 80px/.95 var(--mono)}
+.rb-results b {font-size:20px;color:var(--ice)}
+.rb-film {border-block:8cqh solid black}
+.rb-cut,.rb-veil,.rb-slate {position:absolute;inset:0;pointer-events:none}
+.rb-veil {
+  background:repeating-linear-gradient(103deg,transparent 0 19px,#99e8ff05 20px,transparent 21px 36px),
+    radial-gradient(ellipse at 80% 0%,#124052,transparent 65%),#020c14;
+}
+.rb-slate {
+  display:flex;flex-direction:column;justify-content:center;padding:6cqh 8cqw 0;border-block:8cqh solid #01070c;
+  background:linear-gradient(90deg,#010a13e6,transparent 72%);text-shadow:0 2px 8px #00131f;
+}
+.rb-slate .rb-stamp {color:var(--gold);gap:1em;font-size:clamp(12px,1.2cqw,20px)}
+.rb-slate .rb-stamp em {color:#d6edf2}
+.rb-slate h2 {
+  position:relative;align-self:flex-start;margin:1.6cqh 0 3cqh;padding-bottom:1.6cqh;
+  font:900 min(8cqw,15cqh)/1.25 "Microsoft YaHei",sans-serif;letter-spacing:.09em;
+  transform:skewX(-8deg);text-shadow:2px 3px #40718380,0 3px 25px #00121a;
+}
+.rb-slate h2::before,.rb-slate h2::after {content:'';position:absolute;bottom:0;left:0}
+.rb-slate h2::before {width:52cqw;height:1px;background:linear-gradient(90deg,var(--ice),transparent);transform-origin:left;transform:scaleX(var(--progress))}
+.rb-slate h2::after {width:6px;height:6px;background:var(--ice);box-shadow:0 0 14px 2px #54efff;transform:translate(calc(var(--progress)*23cqw),2px) rotate(45deg)}
+.rb-slate p {font-size:clamp(14px,1.45cqw,24px);letter-spacing:.09em;color:#d5ebf1}
+.rb-film h2 {position:absolute;bottom:13%;left:7%;font-size:clamp(22px,3.8cqw,62px);letter-spacing:.15em;text-shadow:0 1px 12px #000}
+.rb-game .rb-pause,.rb-game .rb-skip {position:absolute;right:max(3cqw,18px);top:max(3cqh,8px);font:bold 15px var(--mono);min-width:44px;min-height:40px;background:#03111b80;border:1px solid var(--line);color:white}
+.rb-game .rb-skip {top:auto;bottom:2cqh;font-size:13px;padding:4px 16px}
+.rb-hud {text-shadow:0 2px 5px #000,0 0 4px #000;font:600 clamp(13px,1.2cqw,18px)/1.5 var(--mono)}
+.rb-objective,.rb-heart,.rb-power,.rb-energy,.rb-boss,.rb-target,.rb-prompt,.rb-toast,.rb-sub {position:absolute}
+.rb-objective {left:3.6cqw;top:5cqh;border-left:3px solid var(--gold);padding:2px 12px;background:linear-gradient(90deg,#05151f9c,transparent)}
+.rb-objective b,.rb-power small {color:var(--gold);font-size:.85em;letter-spacing:.09em}
+.rb-objective p {font-size:1em}
+.rb-heart,.rb-power,.rb-energy {bottom:5.5cqh;font-size:1em}
+.rb-heart {left:4cqw;width:14cqw;color:var(--paper)}
+.rb-heart.critical {color:#ff775d}
+.rb-heart b,.rb-energy strong {font:bold 2.25em/1.1 var(--mono)}
+.rb-power {left:21cqw;width:10cqw;color:var(--gold)}
+.rb-dashes {position:absolute;left:33cqw;bottom:5.5cqh;font-size:.85em;color:var(--ice)}
+.rb-warning,.rb-choices b {position:absolute;padding:.24em .65em;background:#250c10cb;color:#ffab83;border-bottom:2px solid currentColor}
+.rb-warning {left:50%;top:36%;transform:translate(-50%,-100%);letter-spacing:.12em}
+.rb-warning.bonus,.rb-target.ally {color:var(--ice)}
+.rb-choices b {transform:translate(-50%,-110%);white-space:nowrap;font-size:.8em}
+.rb-choices b::after {content:"";position:absolute;top:100%;left:50%;margin-left:-4px;border:5px solid transparent;border-top-color:currentColor}
+.rb-energy {right:4cqw;width:13cqw;text-align:right;color:var(--ice)}
+.rb-energy small {display:block;font-size:.85em;color:white}
+.rb-energy span {opacity:.88}
+.rb-boss {top:max(6cqh,65px);left:36%;width:28%;text-align:center;color:#ff996e}
+:is(.rb-heart,.rb-power,.rb-energy,.rb-boss) div {height:5px;background:#070d16c4;margin-top:6px}
+:is(.rb-heart,.rb-power,.rb-energy,.rb-boss) i {display:block;width:100%;height:100%;transform-origin:left;background:currentColor;box-shadow:0 0 9px #ffffff39}
+.rb-reticle,.rb-hit,.rb-bearing {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.rb-reticle i,.rb-reticle span {position:absolute;height:2px;width:6px;background:white;box-shadow:0 0 2px #111;left:var(--gap);top:-1px;transform-origin:calc(-1 * var(--gap)) 1px}
+.rb-reticle i:nth-child(2){transform:rotate(90deg)}.rb-reticle i:nth-child(3){transform:rotate(180deg)}.rb-reticle i:nth-child(4){transform:rotate(270deg)}
+.rb-reticle span {left:-1.5px;top:-1.5px;width:3px;height:3px;border-radius:50%}
+.rb-hit {font:34px/1 Arial;color:var(--gold)}
+.rb-hit.critical {font-size:44px;text-shadow:0 0 8px #29f4ff}
+.rb-reticle.core :is(i,span) {background:var(--ice);box-shadow:0 0 5px #00efff}
+.rb-reticle::before {content:"";position:absolute;inset:-20px;border-radius:50%;background:conic-gradient(var(--ice) var(--sweep),transparent 0);mask:radial-gradient(transparent 60%,black 63%)}
+.rb-reticle[data-weapon="1"] i {height:8px;width:4px;top:-4px;left:calc(var(--gap) + 5px);transform-origin:calc(-1 * var(--gap) - 5px) 4px;background:var(--gold)}
+.rb-reticle[data-weapon="2"]::before {border:1px solid #e5bfff99;background:conic-gradient(#dfaaff var(--sweep),transparent 0)}
+.rb-reticle[data-weapon="2"] i {width:9px;height:1px}
+.rb-reticle[data-weapon="2"].charged::before {background:#f1d9ff;box-shadow:0 0 8px #de91ff}
+.rb-reticle b {position:absolute;top:23px;transform:translateX(-50%);white-space:nowrap;font-size:11px;color:#ffe4ff}
+.rb-defense {position:absolute;top:60%;left:50%;transform:translateX(-50%);font-size:.85em;color:#ffd489;padding:.24em .72em;background:#03111bba;border-left:2px solid;white-space:nowrap}
+.rb-defense.open {color:var(--ice)}
+.rb-bearing {width:110px;height:110px;margin:-55px;transform-origin:50%}
+.rb-bearing:before {content:'';position:absolute;left:35%;width:30%;height:10%;background:#ff654e;clip-path:polygon(50% 0,100% 100%,50% 65%,0 100%)}
+.rb-target {transform:translate(-50%,-100%);text-align:center;color:var(--gold);font-size:.8em}
+.rb-target i {display:block;width:13px;height:13px;border:2px solid currentColor;transform:rotate(45deg);margin:5px auto;background:#21170578}
+.rb-target.machine {color:#ffab83}.rb-target.machine i{border-width:0 2px 2px 0;width:10px;height:10px}
+.rb-sub,.rb-prompt,.rb-toast {left:50%;transform:translateX(-50%);text-align:center}
+.rb-prompt,.rb-sub {background:#020d16bc;border-left:2px solid var(--ice);padding:.4em 1em;bottom:30%}
+.rb-sub {bottom:13%;font-size:clamp(13px,1.25cqw,22px);color:white;max-width:55%;width:max-content}
+.rb-toast {top:22%;color:var(--ice);letter-spacing:.16em}
+.rb-touch,.rb-mobile-help {display:none}
+@container (height < 560px) {
+  .rb-menu .rb-stamp {display:none}
+  .rb-cover {top:50%}
+  .rb-cover p {line-height:1.55}
+  .rb-levels {margin:3.2cqh 0 2cqh}
+  .rb-links {margin:0}
+  .rb-pane {padding:4cqh 0;width:55cqw}
+  .rb-pane h2 {margin:1cqh 0 4cqh}
+  .rb-results {font-size:13px}
+  .rb-options label {margin:1cqh 0}
+  .rb-options p {line-height:1.35;font-size:12px}
+  .rb-sub {bottom:15%}
+}
+
+@media (pointer:coarse) {
+  .rb-game {
+    --safe-left:env(safe-area-inset-left,0px); --safe-right:env(safe-area-inset-right,0px);
+    --safe-top:env(safe-area-inset-top,0px); --safe-bottom:env(safe-area-inset-bottom,0px);
+    --pad:clamp(12px,2.8cqw,36px);
+    --west:max(var(--safe-left),var(--pad)); --east:max(var(--safe-right),var(--pad));
+    --north:max(var(--safe-top),3cqh); --south:max(var(--safe-bottom),2.6cqh);
+    --unit:clamp(44px,min(12.4cqh,7.8cqw),68px);
+    --glass:linear-gradient(145deg,#143140e6,#03121cce);
+  }
+  /* The park rotates the entire modal clockwise in portrait. */
+  html[data-force-landscape=true] .rb-game {
+    --safe-left:env(safe-area-inset-top,0px); --safe-right:env(safe-area-inset-bottom,0px);
+    --safe-top:env(safe-area-inset-right,0px); --safe-bottom:env(safe-area-inset-left,0px);
+  }
+  .rb-mobile-help,.rb-touch {display:block}
+  .rb-keys,.rb-prompt {display:none}
+
+  /* Campaign menu and pause sheets */
+  .rb-menu {background:linear-gradient(90deg,#010e18f5,#02141eb8 31%,transparent 70%),linear-gradient(0deg,#01101bde,transparent 38%)}
+  .rb-cover,.rb-pane {width:clamp(236px,34cqw,390px);margin:0;padding:0}
+  .rb-cover {left:max(var(--safe-left),6cqw);top:50%}
+  .rb-cover .rb-eyebrow {gap:.9em;color:#acfaff;letter-spacing:.17em}
+  .rb-cover .rb-eyebrow:before {content:"";width:19px;height:11px;transform:skewX(-22deg);background:repeating-linear-gradient(90deg,var(--gold) 0 4px,transparent 4px 7px)}
+  .rb-cover h1 {font-size:min(8.6cqw,17cqh,98px);margin:.9cqh 0 1.6cqh}
+  .rb-cover p {font-size:clamp(12px,1.65cqw,17px);line-height:1.65;color:#dbebef}
+  .rb-menu .rb-stamp {left:max(var(--safe-left),6cqw);top:var(--north)}
+  .rb-menu .rb-corner {bottom:var(--south);right:var(--east)}
+  .rb-links,.rb-levels,.rb-cover .rb-primary {width:100%}
+  .rb-levels {margin:5cqh 0 2.5cqh;gap:2px;background:#020e18a6;border:1px solid var(--line);padding:2px}
+  .rb-levels button,.rb-links button {min-height:44px;color:#d2e3ea;font-size:clamp(13px,1.65cqw,17px)}
+  .rb-levels button {flex:1;border-color:transparent;background:transparent}
+  .rb-levels button[aria-pressed=true] {background:linear-gradient(#46d4ee19,#55e9ff4d);font-weight:bold}
+  .rb-game .rb-primary {
+    height:clamp(46px,12.5cqh,62px);font-size:clamp(17px,2.2cqw,23px);
+    background:linear-gradient(110deg,#ffd383,var(--gold) 65%,#ffad43);box-shadow:inset 0 1px #ffe9b3;
+  }
+  .rb-primary b {line-height:1}
+  .rb-links {margin-top:1cqh}
+  .rb-links button:active {color:var(--ice)}
+  .rb-sheet {padding:var(--north) max(var(--east),6cqw) var(--south) max(var(--west),6cqw);overscroll-behavior:contain}
+  .rb-pane h2 {margin:1.5cqh 0 6cqh;font-size:clamp(30px,9cqh,56px)}
+  .rb-game[data-mode=complete] .rb-pane {width:min(100%,460px)}
+  .rb-results {font-size:clamp(13px,1.8cqw,16px)}
+  .rb-results strong {font-size:clamp(54px,17cqh,80px)}
+  .rb-game[data-mode=options] .rb-sheet {
+    background:linear-gradient(120deg,#02101afc,#041b27ec);padding-inline:var(--west) var(--east);
+  }
+  .rb-game[data-mode=options] .rb-pane {
+    display:grid;grid-template-columns:1fr auto;align-items:center;gap:2cqh;width:min(100%,980px);justify-self:center;
+  }
+  .rb-game[data-mode=options] .rb-stamp {display:none}
+  .rb-game[data-mode=options] h2 {margin:0;font-size:clamp(22px,6.6cqh,36px);padding-left:12px;border-left:3px solid var(--gold)}
+  .rb-game[data-mode=options] .rb-primary {grid-area:1/2;width:112px;height:44px;justify-content:center;font-size:16px}
+  .rb-options {display:grid;grid-column:1/-1;grid-template-columns:1fr 1.06fr;gap:4cqw;align-items:start;margin:0}
+  .rb-options label {font-size:clamp(13px,1.75cqw,17px);gap:6px;min-height:max(44px,12cqh);margin:0;border-bottom:1px solid var(--line)}
+  .rb-options input[type=range] {min-width:60px;height:40px}
+  .rb-options input[type=checkbox] {width:22px;height:22px}
+  .rb-options p {margin:0;padding:2cqh 0;font-size:clamp(12px,1.6cqw,16px);line-height:1.65;text-align:justify}
+  .rb-options .rb-mobile-help {border:0;color:var(--ice)}
+  @container (height < 376px) {
+    .rb-levels {margin:2.6cqh 0 2cqh}
+    .rb-links {margin:0}
+    .rb-options p {line-height:1.45;padding:1.4cqh 0}
+  }
+  @container (height < 312px) {
+    .rb-cover p,.rb-corner {display:none}
+  }
+
+  /* Keep the centre of the camera clear for navigation and alerts. */
+  .rb-game .rb-pause,.rb-game .rb-skip {
+    right:var(--east);min-height:44px;background:var(--glass);border-radius:8px;border-color:#c9edfa59;
+  }
+  .rb-game .rb-pause {top:var(--north)}
+  .rb-game .rb-skip {bottom:var(--south)}
+  .rb-film h2 {bottom:32%;left:var(--west);font-size:clamp(20px,6.7cqh,44px)}
+  .rb-sub {bottom:calc(var(--south) + 50px);max-width:84%;background:#03101be0;text-wrap:balance}
+  .rb-hud {font-size:clamp(12px,1.55cqw,16px);font-family:var(--sans);font-variant-numeric:tabular-nums}
+  .rb-objective,.rb-vitals,.rb-energy {background:linear-gradient(100deg,#010d19db,#041923a8);border-radius:3px}
+  .rb-objective {left:var(--west);top:var(--north);padding:4px 10px;line-height:1.45;min-width:calc(11.6em + 32px)}
+  .rb-objective b {font-size:.9em}
+  .rb-vitals {
+    position:absolute;left:var(--west);top:calc(var(--north) + 3em + 12px);
+    display:grid;grid-template-columns:5.4em 6.2em;align-items:end;gap:4px 12px;padding:5px 10px;
+  }
+  .rb-heart,.rb-power,.rb-dashes {position:static;width:auto;white-space:nowrap}
+  .rb-heart b,.rb-energy strong {font:bold 1.45em/1 var(--mono)}
+  .rb-heart small,.rb-power small,.rb-energy small,.rb-dashes {font-size:.92em;letter-spacing:.02em}
+  .rb-dashes {grid-column:1/-1}
+  .rb-energy {top:var(--north);bottom:auto;right:calc(var(--east) + 52px);width:auto;min-width:9.5em;padding:5px 10px}
+  :is(.rb-heart,.rb-power,.rb-energy,.rb-boss) div {margin-top:3px;height:4px;background:#7794a561}
+  .rb-boss {top:max(17cqh,64px);width:30%;left:35%;color:#ffac86}
+  .rb-warning {top:40%;white-space:nowrap}
+  .rb-defense {font-size:clamp(11px,1.35cqw,14px);top:calc(50% + 37px)}
+  .rb-toast {top:calc(var(--north) + 3em + 24px);right:var(--east);left:auto;transform:none;white-space:nowrap}
+  .rb-game:is([data-mode=play],[data-mode=transit]) .rb-sub {
+    bottom:calc(var(--south) + var(--unit) + 7px);
+    max-width:min(46%,calc(100% - 2 * (max(var(--west),var(--east)) + 2.9 * var(--unit))));
+    padding:.32em .7em;font-size:clamp(12px,1.6cqw,17px);line-height:1.45;
+  }
+  @container (height < 360px) {
+    .rb-defense {top:calc(50% + 26px)}
+    .rb-reticle b {top:-38px}
+  }
+
+  /* One shared scale for thumb reach, spacing and caption clearance. */
+  .rb-touch button,.rb-stick {
+    position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;
+    width:var(--unit);height:var(--unit);background:var(--glass);border:1px solid #c6ecff80;
+    box-shadow:inset 0 0 0 3px #a8eaff0d,0 2px 6px #0004;
+  }
+  .rb-touch button {
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font:bold clamp(11px,1.35cqw,15px)/1.1 var(--sans);text-shadow:0 1px 3px #000;
+  }
+  .rb-touch svg {width:42%;height:42%;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .rb-touch button.ready,.rb-touch button[aria-pressed=true] {background:linear-gradient(#164f60da,#063746ee);border-color:var(--ice);color:var(--ice)}
+  .rb-stick {
+    left:calc(var(--west) + .3 * var(--unit));bottom:calc(var(--south) + .45 * var(--unit));
+    width:calc(var(--unit)*2.4);height:calc(var(--unit)*2.4);background:#041e2b75;border-color:#cbf4ff87;
+  }
+  .rb-stick::before {content:"";position:absolute;inset:9%;border:1px dashed #beecff70;border-radius:50%}
+  .rb-stick::after {content:"";position:absolute;top:2%;left:44%;width:12%;height:7%;background:var(--ice);clip-path:polygon(0 100%,50% 0,100% 100%,50% 65%)}
+  .rb-stick i {
+    position:absolute;inset:31%;border-radius:50%;transform:translate(var(--x,0%),var(--y,0%));
+    background:linear-gradient(#c8f7ffe3,#85b9cfb3);border:1px solid #dbfaffcc;box-shadow:0 2px 12px #00182599;
+  }
+  .rb-touch > button {
+    right:calc(var(--east) + var(--x) * var(--unit));bottom:calc(var(--south) + var(--y) * var(--unit));
+  }
+  .rb-touch [data-key=fire] {
+    --x:.05;--y:1.06;width:calc(var(--unit)*1.58);height:calc(var(--unit)*1.58);
+    background:radial-gradient(#482714bc,#8a501ac9);color:#ffdb98;border:2px solid var(--gold);box-shadow:inset 0 0 0 4px #ffbd5826,0 0 12px #ffb44a38;
+    font-size:clamp(13px,1.55cqw,17px);
+  }
+  .rb-touch [data-key=aim] {--x:.05;--y:2.8}
+  .rb-touch [data-key=freeze] {--x:1.31;--y:2.56}
+  .rb-touch [data-key=jump] {--x:1.79;--y:1.38}
+  .rb-touch [data-key=dash] {--x:1.31;--y:.11}
+  .rb-touch [data-key=reload] {--x:.05;--y:0}
+  .rb-touch [data-key=interact] {--y:3.1;left:calc(var(--west) + var(--unit));right:auto;color:var(--gold);border-color:currentColor}
+  .rb-picks {position:absolute;left:50%;transform:translateX(-50%);bottom:var(--south);display:flex;gap:4px}
+  .rb-picks button {position:static;border-radius:6px;width:calc(var(--unit)*1.52);font-size:clamp(13px,1.6cqw,17px)}
+  .rb-picks button.ready {box-shadow:inset 0 -3px var(--ice)}
+  .rb-touch button:active {background:#317888;color:white;transform:scale(.95)}
+  .rb-touch [data-key=fire]:active {background:#b36b26}
+}
+
+/* The impact closes in from the edges until the checkpoint sheet takes over. */
+.rb-game[data-mode=blackout] canvas {animation:rb-drain .88s ease-out both}
+.rb-game[data-mode=blackout] .rb-lens {
+  background:radial-gradient(ellipse,transparent 14%,#630d1b88 62%,#26020a 100%);
+  animation:rb-impact .88s linear both;
+}
+.rb-game[data-mode=dead] canvas {filter:grayscale(1) brightness(.55)}
+.rb-game[data-mode=dead] .rb-sheet {animation:rb-reconnect .22s ease-out both}
+.rb-game[data-mode=dead] .rb-pane em {color:#ff8979}
+@keyframes rb-drain {
+  from {filter:none}
+  65% {filter:grayscale(.92) brightness(.8)}
+  to {filter:grayscale(1) brightness(.55)}
+}
+@keyframes rb-impact {
+  from {box-shadow:inset 0 0 32cqh #ff3925;background-color:#ff483230}
+  28% {box-shadow:inset 0 0 15cqh #790b12;background-color:transparent}
+  63% {box-shadow:inset 0 0 27cqh #03090f;background-color:#02081033}
+  to {box-shadow:inset 0 0 50cqh #010407;background-color:#010407ee}
+}
+@keyframes rb-reconnect {from {background-color:#010407} to {background-color:transparent}}
+@media (prefers-reduced-motion:reduce) {
+  .rb-game[data-mode=blackout] canvas {animation-duration:.38s}
+  .rb-game[data-mode=blackout] .rb-lens {animation:none;background-color:#02081070}
+  .rb-game[data-mode=dead] .rb-sheet {animation:none}
+}

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#234936">
+  <meta name="description" content="庭院对决：植物守住庭院，僵尸攻沿街顶。手机横屏优先的第一人称 3D 双阵营攻防游戏。">
+  <title>庭院对决 · Garden Clash</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='16' width='64' height='64' fill='%23234936'/%3E%3Cpath d='M10 41C9 23 25 16 33 17C34 35 25 46 10 41Z' fill='%23b9eb65'/%3E%3Cpath d='M12 47L27 27' stroke='%23234936' stroke-width='3'/%3E%3Cpath d='M42 16L34 43M50 18L42 47M57 23L50 45' stroke='%23d1b6ed' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./lobby.css">
+</head>
+<body>
+  <canvas id="game" aria-label="庭院对决三维战场"></canvas>
+  <div id="damage-flash" aria-hidden="true"></div>
+  <div id="hud" hidden>
+    <header class="hud-top">
+      <div class="health-panel glass" aria-label="玩家生命"><div class="hero-icon"><span data-icon="sprout" aria-hidden="true"></span></div><div><div class="hud-label"><span class="hero-name">荚弹游侠</span><span class="health-caption">生命</span><b id="player-hp">100 / 100</b></div><div class="bar"><i id="player-bar"></i></div><small id="battle-weapon">豌豆武器</small></div></div>
+      <div class="hud-bar">
+        <div class="wave-panel glass"><span id="current-level" class="hud-label">1 · 庭院初战</span><strong id="wave">01 <small>/ 05</small></strong><span id="remaining">准备防线</span></div>
+        <i class="hud-bar-divider" aria-hidden="true"></i>
+        <div class="sun-panel glass"><span><span data-icon="sun" aria-hidden="true"></span></span><b id="sun-count">150</b><small id="energy-limit" hidden>/ 100</small></div>
+        <i class="hud-bar-divider" aria-hidden="true"></i>
+        <button id="shop-button" class="utility shop-button glass" aria-label="打开局内商店" aria-controls="shop-overlay" aria-expanded="false" hidden><span class="shop-icon" data-icon="shop" aria-hidden="true"></span><span>商店</span><kbd class="desktop-only">B</kbd></button><i class="hud-bar-divider" aria-hidden="true"></i><button id="pause-button" class="utility glass" aria-label="打开设置并暂停" title="设置 / 暂停（Esc）" aria-controls="pause" aria-expanded="false"><span data-icon="settings" aria-hidden="true"></span></button>
+      </div>
+    </header>
+    <div id="announcement" class="announcement"></div>
+    <div id="crosshair" aria-hidden="true"><i></i><i></i><i></i><i></i><span></span></div>
+    <div id="world-target-label" class="world-target-label" hidden><strong></strong><small></small></div><div id="target-edge-arrow" class="target-edge-arrow" hidden><i class="arrow-pointer" aria-hidden="true"></i><div><strong></strong><small></small></div></div>
+    <div id="grave-world-labels" aria-label="场景墓地生产状态"></div>
+    <div id="hit-marker" aria-hidden="true"><span data-icon="close" aria-hidden="true"></span></div>
+    <div class="look-hint" aria-hidden="true">右侧滑动瞄准</div>
+    <div id="toast" role="status"></div>
+    <div class="map-panel" hidden><canvas id="minimap" width="160" height="160" aria-label="战场小地图"></canvas><span>庭院雷达</span></div>
+    <div id="raid-core" class="raid-core glass" hidden>
+      <div class="core-heading"><span id="raid-territory">梯田农场</span><b id="raid-stage">火力 1×</b></div>
+      <section id="raid-tutorial" class="raid-tutorial" aria-label="尸军入门五步教学" hidden>
+        <ol id="tutorial-steps" aria-label="教学进度"><li><b>1</b><span>移动</span></li><li><b>2</b><span>建墓</span></li><li><b>3</b><span>购物</span></li><li><b>4</b><span>爪击</span></li><li><b>5</b><span>占领</span></li></ol>
+        <div role="status" aria-live="polite"><strong id="tutorial-title">1 / 5 · 移动</strong><p id="tutorial-action">跟随提示练习移动。</p></div>
+        <small id="tutorial-note">安心练习 · 射手暂不攻击</small>
+      </section>
+      <div id="shield-status" class="shield-status" hidden><div><span id="shield-state">举盾防御</span><b id="shield-hp">160 / 160</b></div><div class="bar"><i id="shield-bar"></i></div></div>
+      <small id="raid-supplies-status" class="raid-supplies-status" hidden></small>
+      <div id="raid-directive" role="group" aria-label="下一步"><span class="directive-eyebrow">下一步</span><strong id="directive-label">沿街道进攻</strong><small id="directive-meta">待清目标 · 目标距离</small></div>
+      <div id="raid-objectives" class="raid-objectives" hidden></div>
+      <div id="capture-status"><span id="capture-label">清除守军后占领旗点</span><div class="bar"><i id="capture-bar"></i></div></div>
+      <div id="core-objective" hidden><div class="core-heading"><span>A4 核心</span><b id="core-layers">护甲 3 / 3</b></div><div id="core-shields" class="core-shields" aria-label="核心剩余三层护甲"><i></i><i></i><i></i></div><div class="bar"><i id="core-bite-bar"></i></div><span id="core-bite-label">清除关键守军 · 啃咬核心</span></div>
+      <small id="raid-replant" hidden>单路沿街 · 上层守军火力更强</small>
+    </div>
+    <div id="raid-rest" class="raid-rest glass" hidden><div><strong>领地已占领</strong><span id="raid-rest-label">休整 30 秒 · 墓地出兵、尸军集结</span></div><button id="raid-continue" class="primary compact">继续进攻 <kbd class="desktop-only">R</kbd><span data-icon="arrow-up-right" aria-hidden="true"></span></button></div>
+    <div id="respawn" class="respawn" hidden><span>重新发芽中</span><b>5</b><small>你的植物仍在守护庭院</small></div>
+    <div class="bottom-ui">
+      <div class="desktop-tip">WASD 移动 · 鼠标瞄准<br>右键近战 · Q 重击 · 空格闪避 · Esc 暂停</div>
+      <div id="plant-tray" class="plant-tray" role="group" aria-label="出战植物与铲子">
+        <div class="tray-label"><span>出战植物</span><span class="desktop-only">1–5 种植 · X 铲子 · E 确认 · C 取消</span></div>
+        <div class="plant-cards">
+          <button class="plant-card" data-plant="shooter" aria-label="种植荚炮藤"><kbd>1</kbd><span class="plant-art art-shooter"><i></i><b></b></span><strong>荚炮藤</strong><small><span data-icon="sun" aria-hidden="true"></span> <b class="cost">100</b></small></button>
+          <button class="plant-card" data-plant="sun" aria-label="种植光铃花"><kbd>2</kbd><span class="plant-art art-sun"><i></i><b></b></span><strong>光铃花</strong><small><span data-icon="sun" aria-hidden="true"></span> <b class="cost">50</b></small></button>
+          <button class="plant-card" data-plant="wall" aria-label="种植根甲墩"><kbd>3</kbd><span class="plant-art art-wall"><i></i><b></b></span><strong>根甲墩</strong><small><span data-icon="sun" aria-hidden="true"></span> <b class="cost">75</b></small></button>
+          <button id="shovel" class="plant-card" aria-label="铲除植物" aria-pressed="false"><kbd>X</kbd><span class="plant-art art-shovel"><i></i><b></b></span><strong>铲子</strong><small>不返还阳光</small></button>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="dash" class="action secondary" data-action="dash"><span><span data-icon="dash" aria-hidden="true"></span></span><small>闪避 <kbd>SPACE</kbd></small><b class="cooldown"></b></button>
+        <button id="heavy" class="action heavy" data-action="heavy"><span><span data-icon="burst" aria-hidden="true"></span></span><small>藤蔓重击 <kbd>Q</kbd></small><b class="cooldown"></b></button>
+        <button id="melee" class="action secondary" data-action="melee"><span><span data-icon="melee" aria-hidden="true"></span></span><small>近战 <kbd>右键</kbd></small><b class="cooldown"></b></button>
+        <button id="interact" class="action interact" data-action="interact" hidden><span><span data-icon="flag" aria-hidden="true"></span></span><small>按住占领 <kbd>E</kbd></small></button>
+        <button id="fire" class="action fire" data-action="fire"><span><span data-icon="target" aria-hidden="true"></span></span><small>按住开火</small></button>
+      </div>
+    </div>
+    <div id="joystick" class="joystick" aria-label="移动摇杆"><div class="joy-ring"></div><div id="joy-knob"></div><span>移动</span></div>
+    <div id="grave-bar" class="plant-tray grave-bar" hidden>
+      <div class="grave-bar-head">
+        <div class="tray-label"><span>建造墓地</span><span id="grave-bar-summary">已建 0/6 · 兵力 0/20</span></div>
+        <button id="grave-manage-button" class="grave-manage-pill" type="button" aria-label="墓地管理" aria-expanded="false"><span id="grave-capacity" class="visually-hidden">已建 0/6</span><span id="grave-production-summary" class="visually-hidden">尚未建墓</span><i class="grave-manage-dot" aria-hidden="true"></i>管理<kbd>X</kbd></button>
+      </div>
+      <div id="grave-bar-slots" class="grave-cards" role="group" aria-label="选择墓地类型"></div>
+    </div>
+    <div id="placement-controls" hidden><span id="placement-label">确认种植</span><button id="plant-confirm" class="primary compact">种在这里</button><button id="plant-cancel" class="subtle compact">取消<span class="desktop-only">（C / 右键）</span></button></div>
+    <aside id="grave-management" class="grave-management glass" hidden aria-label="墓地管理"><div class="grave-management-heading"><div><strong>墓地管理</strong><small id="grave-management-summary">已建造 0/6 · 出兵名额 0/6</small></div><button id="grave-management-close" class="subtle compact" aria-label="关闭墓地管理">关闭 <span data-icon="close" aria-hidden="true"></span></button></div><p class="grave-management-note">最多 6 座墓同时出兵；停产只暂停出兵，施工仍继续。拆除返还 70% 墓土；遣散仅限休整。</p><div id="grave-list"></div></aside>
+    <div id="shop-overlay" class="shop-overlay" hidden>
+      <section class="raid-shop glass" role="dialog" aria-modal="true" aria-labelledby="shop-title" aria-describedby="shop-feedback">
+        <div class="shop-heading"><div><span class="shop-eyebrow">战场补给</span><h2 id="shop-title">商店</h2></div><button id="shop-close" class="subtle compact" aria-label="关闭商店并继续战斗">关闭 <span data-icon="close" aria-hidden="true"></span></button></div>
+        <div class="shop-wallet"><span id="shop-balance">持有 0 墓土</span><small>战斗已暂停</small></div>
+        <p id="shop-tutorial" class="shop-tutorial" hidden>教学第 3 步 · 点击「装备盾牌」购买；购买成功后返回战场。</p>
+        <nav id="shop-tabs" class="shop-tabs" role="tablist" aria-label="商店分类"><button id="shop-tab-supplies" class="subtle" data-shop-tab="supplies" role="tab" aria-selected="true" aria-controls="shop-supplies">补给</button><button id="shop-tab-manage" class="subtle" data-shop-tab="manage" role="tab" aria-selected="false" aria-controls="shop-manage" tabindex="-1">管理</button></nav>
+        <div id="shop-supplies" class="shop-page" role="tabpanel" aria-labelledby="shop-tab-supplies">
+        <div id="shop-products" class="shop-products" role="region" aria-label="七种战场补给">
+          <article class="shop-product"><div class="shop-product-heading"><span class="shop-item-art potion-art" aria-hidden="true"><span data-icon="potion" aria-hidden="true"></span></span><div><small class="shop-category">即时补给</small><h3 id="potion-name">腐肉药剂</h3><span id="potion-price">20 墓土</span></div></div><p id="potion-spec">恢复 60 生命 · 冷却 15 秒</p><small id="potion-shop-state" class="shop-item-state"></small><button id="buy-potion" class="primary" data-shop-item="potion">立即饮用 · 20 墓土</button></article>
+          <article class="shop-product"><div class="shop-product-heading"><span class="shop-item-art horn-art" aria-hidden="true"><span data-icon="horn" aria-hidden="true"></span></span><div><small class="shop-category">即时补给</small><h3 id="horn-name">尸军号角</h3><span id="horn-price">40 墓土</span></div></div><p id="horn-spec">附近友军攻速 +25% · 持续 10 秒</p><small id="horn-shop-state" class="shop-item-state"></small><button id="buy-horn" class="primary" data-shop-item="horn">吹响号角 · 40 墓土</button></article>
+          <article class="shop-product"><div class="shop-product-heading"><span class="shop-item-art smoke-art" aria-hidden="true"><span data-icon="smoke" aria-hidden="true"></span></span><div><small class="shop-category">即时补给</small><h3 id="smoke-name">烟雾罐</h3><span id="smoke-price">35 墓土</span></div></div><p id="smoke-spec">脚下烟雾压制射手 · 持续 6 秒</p><small id="smoke-shop-state" class="shop-item-state"></small><button id="buy-smoke" class="primary" data-shop-item="smoke">脚下释放 · 35 墓土</button></article>
+          <article class="shop-product"><div class="shop-product-heading"><span class="iron-shield-art" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><small class="shop-category">当命装备</small><h3 id="shield-name">铁栅栏盾牌</h3><span id="shield-price">30 墓土</span></div></div><p id="shield-spec">耐久 160 · 攻击时放下 · 死亡后失效</p><small id="shield-shop-state" class="shop-item-state"></small><button id="buy-shield" class="primary" data-shop-item="shield">装备盾牌 · 30 墓土</button></article>
+          <article class="shop-product"><div class="shop-product-heading"><span class="shop-item-art claws-art" aria-hidden="true"><span data-icon="claws" aria-hidden="true"></span></span><div><small class="shop-category">当命装备</small><h3 id="claws-name">锈铁爪套</h3><span id="claws-price">45 墓土</span></div></div><p id="claws-spec">爪击伤害 30 → 40 · 死亡后失效</p><small id="claws-shop-state" class="shop-item-state"></small><button id="buy-claws" class="primary" data-shop-item="claws">装备铁爪 · 45 墓土</button></article>
+          <article class="shop-product"><div class="shop-product-heading"><span class="shop-item-art boots-art" aria-hidden="true"><span data-icon="boots" aria-hidden="true"></span></span><div><small class="shop-category">当命装备</small><h3 id="boots-name">破冰战靴</h3><span id="boots-price">30 墓土</span></div></div><p id="boots-spec">寒冰减速持续减半 · 死亡后失效</p><small id="boots-shop-state" class="shop-item-state"></small><button id="buy-boots" class="primary" data-shop-item="boots">穿上战靴 · 30 墓土</button></article>
+          <article class="shop-product fertilizer-product"><div class="shop-product-heading"><span class="shop-item-art fertilizer-art" aria-hidden="true"><span data-icon="bolt" aria-hidden="true"></span></span><div><small class="shop-category">墓地增援</small><h3 id="fertilizer-name">墓地催生剂</h3><span id="fertilizer-price">50 墓土</span></div></div><p id="fertilizer-spec">所选墓出兵速度 +25% · 有效 30 秒</p><label class="fertilizer-target" for="fertilizer-grave">选择墓地<select id="fertilizer-grave" aria-describedby="fertilizer-shop-state"><option value="">先建造一座墓地</option></select></label><small id="fertilizer-shop-state" class="shop-item-state"></small><button id="buy-fertilizer" class="primary" data-shop-item="fertilizer">催生所选墓 · 50 墓土</button></article>
+        </div>
+        </div>
+        <div id="shop-manage" class="shop-page" role="tabpanel" aria-labelledby="shop-tab-manage" hidden></div>
+        <p id="shop-feedback" class="shop-feedback" role="status">战斗已暂停 · 购买成功或关闭商店后继续</p>
+      </section>
+    </div>
+  </div>
+  <section id="menu" class="menu-overlay" data-preview="defense" aria-labelledby="game-title">
+    <nav class="lobby-utilities" aria-label="大厅工具">
+      <button id="menu-sound" class="lobby-icon-button" aria-label="关闭音效" aria-pressed="true" title="关闭音效"><span data-icon="sound-on" aria-hidden="true"></span></button>
+      <span class="utility-divider" aria-hidden="true"></span>
+      <button id="menu-fullscreen" class="lobby-icon-button" aria-label="进入全屏" aria-pressed="false" title="进入全屏"><span data-icon="fullscreen" aria-hidden="true"></span></button>
+    </nav>
+    <div class="menu-content">
+      <header class="lobby-heading">
+        <h1 id="game-title"><span class="title-defense"><i data-icon="leaf-mark" aria-hidden="true"></i>庭院</span><span class="title-invade"><i data-icon="skull" aria-hidden="true"></i>对决</span></h1>
+        <p class="lobby-wordmark" lang="en">GARDEN CLASH</p>
+        <div class="title-rule" aria-hidden="true"></div>
+        <p class="tagline">这一次，由你选择攻守。</p>
+      </header>
+      <div class="menu-buttons" role="group" aria-label="选择阵营">
+        <button id="start" class="primary mode-entry defense-entry" aria-label="植物防守" aria-describedby="defense-description">
+          <span class="mode-emblem" data-icon="leaf-mark" aria-hidden="true"></span>
+          <span class="mode-card-content"><small class="mode-number">01 / DEFEND</small><strong>植物防守</strong><span id="defense-description" class="mode-copy">守住孔桥站屋顶花园的五路防线</span></span>
+          <span class="mode-arrow" data-icon="chevron-right" aria-hidden="true"></span>
+        </button>
+        <button id="raid-button" class="primary mode-entry raid-entry" aria-label="僵尸进攻" aria-describedby="raid-description">
+          <span class="mode-emblem" data-icon="skull" aria-hidden="true"></span>
+          <span class="mode-card-content"><small class="mode-number">02 / INVADE</small><strong>僵尸进攻</strong><span id="raid-description" class="mode-copy">建造出兵，攻沿街顶</span></span>
+          <span class="mode-arrow" data-icon="chevron-right" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <footer class="menu-bottom"><button id="help-button" class="lobby-help"><kbd class="desktop-only">F1</kbd><span>操作指南</span><span data-icon="arrow-up-right" aria-hidden="true"></span></button><label class="quality-setting menu-quality" for="quality-home"><span data-icon="image" aria-hidden="true"></span><span>画质</span><select id="quality-home"><option value="auto">自动（推荐）</option><option value="low">流畅</option><option value="medium">均衡</option><option value="high">高清</option></select></label></footer>
+  </section>
+  <section id="levels" class="modal-overlay" hidden><div class="modal campaign-modal"><div class="selection-heading"><div><div class="eyebrow">植物防守</div><h2>选择关卡</h2></div><button id="levels-home" class="subtle compact">返回入口</button></div><p id="campaign-progress"></p><div id="level-cards"></div></div></section>
+  <section id="raids" class="modal-overlay" hidden><div class="modal campaign-modal raid-modal">
+    <div class="selection-heading raid-selection-heading">
+      <div class="raid-heading-title">
+        <span class="raid-header-emblem" data-icon="skull" aria-hidden="true"></span>
+        <div>
+          <div class="eyebrow">02 / INVADE · 僵尸进攻</div>
+          <h2>选择关卡</h2>
+        </div>
+      </div>
+      <button id="raids-home" class="subtle compact raid-back-button">返回入口</button>
+    </div>
+    <div id="raid-cards"></div>
+    <details class="campaign-guide"><summary><span class="guide-summary-label"><span class="guide-dot" aria-hidden="true"></span>玩法说明</span></summary>
+      <div class="campaign-guide-body">
+        <p><strong>尸军入门</strong> 跟随提示完成移动 → 建墓 → 购买盾牌 → 爪击 → 占领。前三步射手不攻击；亲手爪击命中后，尸军加入进攻。</p>
+        <p><strong>A 区推进战</strong> 依次攻下A7 林荫道、A6 路口和A4 阵地。前两处分别解锁橄榄球墓、巨人墓；地刺需由巨人清除，A4 阵地需攻破核心三层护甲。占领后休整 30 秒，可提前进攻。</p>
+        <p>建墓后自动免费出兵。清除守军后，靠近亮起的旗点，按住 E / 占领按钮 3 秒。</p>
+      </div>
+    </details>
+  </div></section>
+  <section id="loadout" class="modal-overlay" hidden><div class="modal campaign-modal loadout-modal"><div id="loadout-panel-weapon" class="loadout-panel"><section id="armory" aria-labelledby="armory-title"><div class="armory-heading"><h3 id="armory-title">选择出战武器</h3><span class="weapon-wallet"><span data-icon="coin" aria-hidden="true"></span> <b id="weapon-balance">300 金币</b></span></div><div id="weapon-cards"></div><div class="weapon-upgrades-panel"><h4 id="weapon-upgrades-title"></h4><div id="weapon-upgrades"></div></div></section></div><div id="loadout-panel-plants" class="loadout-panel" hidden><section id="plant-loadout" aria-labelledby="loadout-plants-title"><div class="plants-step-heading"><h3 id="loadout-plants-title" class="loadout-heading">选择本次出战植物</h3><div class="loadout-summary-pills"><span id="loadout-weapon-chip" class="loadout-weapon-chip">武器：豌豆武器</span><span id="loadout-count-badge" class="loadout-count-badge">已选 3 / 3</span></div></div><div id="loadout-cards"></div><p id="loadout-hint" role="status"></p></section></div><div class="campaign-buttons"><button type="button" id="loadout-back" class="subtle compact">返回选关</button><button type="button" id="loadout-prev" class="subtle compact" hidden>上一步 · 更换武器</button><button type="button" id="loadout-next" class="primary compact">下一步 · 选择植物 <span data-icon="chevron-right" aria-hidden="true"></span></button><button type="button" id="loadout-start" class="primary compact" hidden>开始防守 <span data-icon="arrow-up-right" aria-hidden="true"></span></button></div></div></section>
+  <section id="help" class="modal-overlay" hidden><div class="modal help-modal"><div class="eyebrow">FIELD MANUAL / 操作指南</div><h2>从你的视角，改变战局</h2><div class="help-grid"><div><h3>手机横屏</h3><p>左侧摇杆移动，右侧滑动第一人称视角。<br>植物模式按住开火稳定射击；僵尸模式按住撕咬可同时拖动转向。<br>防守：近战推开敌人，重击打飞尸群。<br>街区：底部快捷栏点墓类型，走近紫色墓位确认。<br>靠近可占领旗点，按住旗帜按钮 3 秒。</p></div><div><h3>电脑键鼠</h3><p>WASD 移动，鼠标瞄准，Esc 暂停。<br>防守：左键开火，右键近战，Q 重击，空格闪避。<br>1–5 选植物，X 铲子，E 确认，C / 右键取消。<br>街区：左键爪击，空格 / Q 冲撞，1–4 选墓。<br>E 确认建墓 / 按住占领，X 管理墓地，B 打开商店，R 提前进攻，C 取消。</p></div></div><div class="help-note"><strong>植物防守</strong> 每关开局有 30 秒准备时间。自然阳光开局 10 秒后开始，每 14 秒掉落 25 点；光铃花每 16 秒产出 18 点，击杀不产生阳光，铲除不返还。僵尸攻击核心一次即失败；每波后选择强化，英雄倒下 5 秒后复活。</div><div class="help-note raid-help"><strong>僵尸进攻</strong> 第一关在A6 林荫道完成 5 步教学：移动 → 放普通墓 → 商店购买盾牌 → 近身爪击 → 占领旗点。教学没有倒计时，移动、建墓、购物时射手暂不攻击；亲手爪击命中后尸军才加入进攻。正式关沿唯一街道逐级进攻。跟随场景光柱、目标圈和“下一步”提示，攻击标出的土豆墙、守军或控制点；全部目标清除后，在亮起的旗点按住 E / 占领按钮 3 秒。A7 林荫道、A6 路口、A4 阵地的守军数量与火力逐层增加，火力倍率为 1 / 1.3 / 1.65。射手只攻击本领地入口通道及平面上的僵尸，进入通道后开始索敌，退出区域便停止攻击。巨人挥棒可一击摧毁植物；地刺只可由巨人清除，队长与其他僵尸不能伤害它。每次占领恢复生命、获得墓土并休整 30 秒；休整不重复发放资源，墓地继续出兵，军队在集结点等待。建墓消耗墓土，建成后免费按间隔出兵。点击顶部商店或按 B，会自动暂停战斗和所有计时；购买成功或关闭商店后继续。手机底部常驻建墓快捷栏，点图标即可进入放置，不暂停战斗；商店的建墓页保留完整数值与出兵状态。七种补给开局全部开放：药剂回血，号角强化附近尸军，烟雾在队长脚下固定区域压制射手，铁栅栏盾牌挡伤害与负面效果，铁爪强化爪击，战靴缩短寒冰减速，催生剂在商品卡中选墓并加速有效出兵。补给购买后立即生效；盾牌、铁爪和战靴死亡后失效。催生在满员、停产或出口拥挤时暂停消耗，保留剩余有效时间。失焦、离开页面或转为竖屏后仍保持暂停，需要手动继续。近墓上方显示施工或出兵冷却；手机的详细冷却、兵力和墓地状态放在商店的建墓、管理页，电脑保留底部汇总；人满、堵口时冷却继续降到零，然后加入出兵队列，按先后顺序等待空位；队首兵力空间不足时，后面的墓继续等待；每座墓最多排一个单位，同源存活上限满时等待空位后再排队。停产冻结出兵冷却并移出队列，恢复时已完成冷却的墓排到队尾，施工仍继续；四类墓对应普通、路障、橄榄球、巨人僵尸，占用 1 / 2 / 3 / 5 兵力，最多 20。最多建 6 座墓，6 座均可同时出兵；最多 3 座同时施工。新墓完工后自动出兵，也可手动停产或恢复。管理可停产、拆除返还 70% 墓土，或在休整时遣散部队。A4 西侧阵地需先跟随标识清除关键守军，尸军会自动接近并啃破核心三层护甲，队长可按住爪击助攻。每层 2 秒，只要仍有角色持续啃咬便保留进度；全部停止时中断当前层。生命耗尽后 5 秒在最近的已占领地复活；复活等待期间军队继续推进，战斗时钟正常流逝。</div><button id="help-close" class="primary compact">明白了</button></div></section>
+  <section id="pause" class="modal-overlay" hidden><div class="modal narrow settings-modal">
+    <button id="pause-close" class="settings-close" type="button" aria-label="关闭设置"><span data-icon="close" aria-hidden="true"></span></button>
+    <div class="settings-head">
+      <svg class="settings-scenery" viewBox="0 0 360 88" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="settings-hill-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f9e8"/><stop offset="1" stop-color="#eaf1cf"/></linearGradient>
+          <linearGradient id="settings-hill-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f1c9"/><stop offset="1" stop-color="#d9e5a8"/></linearGradient>
+          <linearGradient id="settings-hill-base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3edbe"/><stop offset="1" stop-color="#f3f7e0"/></linearGradient>
+        </defs>
+        <path d="M150 88C178 58 224 42 266 46 302 50 332 66 348 88Z" fill="url(#settings-hill-back)"/>
+        <path d="M-4 88C10 60 40 38 88 34c28-2 52 12 70 28 14 12 24 18 38 16 18-3 34-16 54-23 24-8 60-5 80 11 14 10 22 16 34 22Z" fill="url(#settings-hill-front)"/>
+        <path d="M-4 88c44-10 94-14 144-10 50 4 100 2 150-4 24-3 48 1 70 8v6Z" fill="url(#settings-hill-base)" opacity=".9"/>
+        <path d="M20 62C38 44 66 36 94 39" stroke="#fbfdf0" stroke-width="7" stroke-linecap="round" fill="none" opacity=".95"/>
+        <g fill="#7cb74a">
+          <g transform="translate(90 43)"><path d="M0 2V-8" stroke="#7cb74a" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M0-4C-3-9-8-11-12-10c1 4.6 6 7.4 12 6Z"/><path d="M0-6c2-5 7-7 11-6-1 4.4-6 7-11 6Z"/></g>
+          <g transform="translate(282 57)"><path d="M0 2V-6" stroke="#7cb74a" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M0-3C-2.5-7.5-7-9-10.5-8c.9 4 5.2 6.4 10.5 5Z"/><path d="M0-5c1.8-4.4 6-6 9.6-5.2-.9 3.8-5.2 6-9.6 5.2Z"/></g>
+        </g>
+        <g stroke="#8fbe5c" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".8"><path d="M188 78v-6"/><path d="M193 79l3-5"/><path d="M183 79l-3-5"/></g>
+      </svg>
+      <h2>设置</h2>
+    </div>
+    <button id="resume" class="primary settings-resume">继续战斗 <span data-icon="arrow-up-right" aria-hidden="true"></span></button>
+    <div class="settings-list">
+      <button id="sound-toggle" class="settings-row settings-sound" type="button" aria-label="关闭音效" aria-pressed="true"><span class="settings-row-icon" data-icon="sound-on" aria-hidden="true"></span><span class="settings-divider" aria-hidden="true"></span><span class="settings-label">音效：开启</span><span class="settings-switch" aria-hidden="true"><i></i></span></button>
+      <div class="settings-row settings-quality"><span class="settings-row-icon" data-icon="image" aria-hidden="true"></span><span class="settings-divider" aria-hidden="true"></span><label class="settings-label" for="quality-pause">画质</label><select id="quality-pause"><option value="auto">自动（推荐）</option><option value="low">流畅</option><option value="medium">均衡</option><option value="high">高清</option></select></div>
+    </div>
+    <button id="restart-pause" class="subtle settings-restart">重新开始</button>
+    <button id="back-menu" class="text-button settings-back">返回选关</button>
+  </div></section>
+  <section id="upgrade" class="modal-overlay" hidden><div class="upgrade-content"><div class="eyebrow">GROW STRONGER / 本波防守成功</div><h2>让下一片新芽，更强</h2><p id="upgrade-hint">选择一项成长，继续守护庭院</p><div id="upgrade-cards"></div></div></section>
+  <section id="result" class="modal-overlay" hidden><div class="modal result-modal"><h2 id="result-title">防守成功</h2><div id="result-stats"></div><button id="next-level" class="primary" hidden>下一关配队 <span data-icon="arrow-up-right" aria-hidden="true"></span></button><button id="restart-result" class="primary">重玩本关 <span data-icon="arrow-up-right" aria-hidden="true"></span></button><button id="result-menu" class="text-button">返回选关</button></div></section>
+  <section id="rotate" hidden><div class="rotate-icon"><span data-icon="rotate-phone" aria-hidden="true"></span></div><h2>横过来，庭院更开阔</h2><p>请将手机旋转为横屏</p></section>
+  <section id="error" class="modal-overlay" hidden><div class="modal narrow"><h2>庭院暂时无法打开</h2><p id="error-text"></p><button onclick="location.reload()" class="primary">重新加载</button></div></section>
+  <div id="debug" hidden></div>
+  <script type="module" src="./src/bootstrap.js"></script>
+</body>
+</html>

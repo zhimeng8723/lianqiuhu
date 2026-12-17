@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 200" fill="none">
+  <defs>
+    <linearGradient id="cloak" x1="40" y1="84" x2="137" y2="202" gradientUnits="userSpaceOnUse"><stop stop-color="#806089"/><stop offset=".55" stop-color="#443052"/><stop offset="1" stop-color="#24192f"/></linearGradient>
+    <linearGradient id="fur" x1="70" y1="56" x2="114" y2="134" gradientUnits="userSpaceOnUse"><stop stop-color="#fff8e9"/><stop offset="1" stop-color="#e5c9b4"/></linearGradient>
+    <linearGradient id="gold" x1="40" y1="22" x2="124" y2="181" gradientUnits="userSpaceOnUse"><stop stop-color="#ffedaf"/><stop offset=".5" stop-color="#e3b264"/><stop offset="1" stop-color="#ad753b"/></linearGradient>
+    <radialGradient id="cheek"><stop stop-color="#e2a2a2" stop-opacity=".68"/><stop offset="1" stop-color="#e2a2a2" stop-opacity="0"/></radialGradient>
+    <path id="s" d="M0-5 1.3-1.3 5 0 1.3 1.3 0 5-1.3 1.3-5 0-1.3-1.3Z" fill="url(#gold)"/>
+  </defs>
+  <ellipse cx="90" cy="191" rx="66" ry="6" fill="#0e0b18" fill-opacity=".3"/>
+  <path d="M120 143c22-27 40 6 19 24-10 9-23 6-26 1-2-6 8-7 14-7 14-2 17-16 8-14" fill="url(#fur)" stroke="#b99a85" stroke-width="1.5"/>
+  <path d="M61 106C45 124 41 156 28 184c23 15 104 14 125-1-16-31-18-55-37-77Z" fill="url(#cloak)" stroke="#261b32" stroke-width="2"/>
+  <path d="M80 117c-3 28-18 60-38 72m58-72c5 34 19 60 39 71" stroke="url(#gold)" stroke-width="2.5"/>
+  <path d="M80 130c0 26-8 49-15 61h49c-9-23-13-41-14-61" fill="#695075" stroke="#b79060" stroke-width="1.2"/>
+  <path d="M45 80 47 47c0-4 20 4 28 17m29-3c12-15 25-23 27-19l4 37" fill="url(#fur)" stroke="#3d2c3c" stroke-width="2"/>
+  <path d="m52 53 5 24 13-12m41 0 15-17 3 29" fill="#d7a6a9"/>
+  <path d="M45 85c1-26 22-36 45-35 25 0 45 18 45 38l9 13-12-2c-4 19-22 30-42 30-23 0-43-12-46-29l-10 2 11-17Z" fill="url(#fur)" stroke="#3d2c3c" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="60" cy="103" rx="14" ry="8" fill="url(#cheek)"/><ellipse cx="120" cy="103" rx="14" ry="8" fill="url(#cheek)"/>
+  <path d="M58 90q8-10 17-1m29 0q9-10 17 1m-63 0-3-3m66 3 3-3" stroke="#513543" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="m86 98 4 4 5-4" fill="#af777a"/><path d="M90 102v3m0-1q-4 6-9 1m9-1q4 6 9 1" stroke="#80565c" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="m48 98-12-1m13 7-10 4m92-10 12-2m-13 8 11 3" stroke="#aa8581" stroke-width="1.1" stroke-linecap="round"/>
+  <path d="M61 61c3-22 11-38 26-47 11-7 21-3 27 2-10-2-16 2-17 9 18 5 24 19 24 39Z" fill="url(#cloak)" stroke="#292031" stroke-width="2"/>
+  <path d="M61 56q30-8 58 4l2 8-62-3Z" fill="url(#gold)"/>
+  <path d="M53 59c20-9 59-6 75 7 6 5-2 9-13 8-22-3-44-6-63-5-13 1-13-5 1-10Z" fill="#38273f" stroke="#d8b16d" stroke-width="1.5"/>
+  <path d="m69 52 2-15 12 7 9-15 8 17 12-6-2 16c-14-5-28-6-41-4Z" fill="url(#gold)" stroke="#925c34" stroke-width="1.2"/>
+  <path d="m91 36 4 8-4 6-4-7Z" fill="#ba83b2" stroke="#fff0b3"/>
+  <use href="#s" x="101" y="23"/>
+  <path d="m55 119 26 11-13 17-19-20m75-8-25 11 13 17 18-21" fill="#80608a" stroke="#d8b16d" stroke-width="1.5"/>
+  <path d="m89 116 4 10 11 1-9 7 3 11-9-6-9 6 3-11-9-7 11-1Z" fill="url(#gold)" stroke="#9c6b3e" stroke-width="1.1"/>
+  <path d="M57 144c-11-4-16 4-11 12 5 8 15 8 22 5l15-11-12-9Z" fill="url(#fur)" stroke="#b99a85" stroke-width="1.4"/>
+  <path d="M119 144c11-5 17 3 12 12-4 8-14 8-22 5l-14-11 12-9Z" fill="url(#fur)" stroke="#b99a85" stroke-width="1.4"/>
+  <path d="m80 156 10-14 11 14-11 17Z" fill="#9874b1" stroke="url(#gold)" stroke-width="2"/><path d="m89 147-4 9 5 10 5-10-5-9Z" fill="#c5a4d4"/>
+  <use href="#s" x="49" y="178"/><use href="#s" x="128" y="178"/><use href="#s" x="88" y="184"/>
+</svg>

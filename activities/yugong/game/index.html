@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#333333">
+  <meta name="description" content="愚公移山：移山工程队 — 第一人称方块采掘、手搓冶炼、自建铁路与工人驾驶机械移山 H5 游戏">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon-Dt8YbDel.svg">
+
+  <title>愚公移山 · 移山工程队</title>
+  <script type="module" crossorigin src="./assets/index-y-LMG6iz.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-iJocbag1.css">
+</head>
+<body>
+  <canvas id="world-canvas" aria-label="愚公移山三维方块世界"></canvas>
+  <div id="scene-shade" class="scene-shade"></div>
+
+  <div id="loading" class="loading-screen">
+    <div class="loading-cube" aria-hidden="true">⛏</div>
+    <span>正在生成宏伟太行山与王屋山…</span>
+    <small>构建 256×256×84 体素山脉与村庄</small>
+  </div>
+
+  <div id="fatal" class="modal-layer" hidden>
+    <section class="dialog">
+      <h2>工程现场加载失败</h2>
+      <p id="fatal-message"></p>
+      <button class="primary" onclick="location.reload()">重新加载</button>
+    </section>
+  </div>
+
+  <div id="orientation-hint" class="touch-only" role="status">建议将手机横屏游玩，视野更开阔</div>
+
+  <!-- Title Screen -->
+  <main id="home" hidden>
+    <section class="home-copy">
+      <div class="title-lockup">
+        <h1 aria-label="愚公移山"><span id="title-logo">愚公移山</span></h1>
+        <span class="title-splash" id="title-splash">子子孙孙无穷匮也！</span>
+      </div>
+      <div class="main-menu">
+        <button id="start-button" class="primary start-button"><span id="start-label">开始移山</span></button>
+        <div id="menu-settings" class="menu-button-row">
+          <button id="sound-menu-btn" class="secondary sound-button menu-sound" aria-label="切换声音"></button>
+          <button id="quality-menu-btn" class="secondary">画质：高</button>
+        </div>
+        <button id="help-menu-btn" class="secondary">玩法与操作指南…</button>
+        <button id="reset-save-btn" class="secondary" hidden>重新开山（清空存档）</button>
+        <button id="cancel-reset-btn" class="primary start-button" hidden>返回主菜单</button>
+        <button id="confirm-reset-btn" class="danger-button" hidden>清空存档，重新开山</button>
+        <p id="save-note" class="save-note">256×256 巨型太行与王屋已就绪</p>
+      </div>
+    </section>
+    <footer class="home-footer">
+      <span class="footer-credit">从砍下第一棵树开始</span>
+    </footer>
+  </main>
+
+  <section id="intro-story" aria-label="开场剧情" hidden>
+    <div class="story-top">
+      <span id="story-scene"></span>
+      <button id="story-skip" class="secondary" type="button">跳过剧情</button>
+    </div>
+    <div class="story-stage">
+      <div id="story-cast" class="story-cast" aria-hidden="true">
+        <figure class="story-actor" data-actor="老愚公">
+          <span class="story-emote" id="story-emote-yugong" hidden></span>
+          <canvas id="story-portrait-yugong" width="16" height="16"></canvas>
+          <figcaption>老愚公</figcaption>
+        </figure>
+        <figure class="story-actor" data-actor="智叟">
+          <span class="story-emote" id="story-emote-zhisou" hidden></span>
+          <canvas id="story-portrait-zhisou" width="16" height="16"></canvas>
+          <figcaption>河曲智叟</figcaption>
+        </figure>
+      </div>
+      <div class="story-subtitle">
+        <div class="story-line" aria-live="polite" aria-atomic="true">
+          <div class="story-line-head">
+            <strong id="story-speaker"></strong>
+            <span id="story-hint" class="story-hint"></span>
+          </div>
+          <p id="story-text"></p>
+          <div id="story-choices" class="story-choices" hidden></div>
+        </div>
+        <button id="story-next" class="secondary" type="button">
+          下一句
+        </button>
+        <div class="story-progress" aria-hidden="true"><span id="story-progress-fill"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- In-Game HUD -->
+  <div id="hud" hidden>
+    <div id="touch-look" aria-hidden="true"></div>
+    <div id="crosshair" aria-hidden="true"><span></span><span></span></div>
+    <div id="target-label"></div>
+
+    <!-- Top-Left: Gold, Backpack, Raw Resources (NO era badge!) -->
+    <aside class="hud-top-left">
+      <div class="hud-card hud-economy">
+        <div class="stat-line gold-line">
+          <span id="hud-coin-icon" class="icon-wrap"></span>
+          <strong id="hud-gold">0</strong>
+          <span class="unit">金</span>
+        </div>
+        <div class="stat-line bag-line">
+          <span id="hud-bag-icon" class="icon-wrap"></span>
+          <div class="meter-bar">
+            <div id="hud-bag-fill" class="meter-fill"></div>
+            <span id="hud-bag-text">背包 0 / 20</span>
+          </div>
+        </div>
+        <div id="hud-resources" class="resource-strip"></div>
+      </div>
+    </aside>
+
+    <!-- Top-Right: Dual Mountain Progress & Current Guidance -->
+    <aside class="hud-top-right">
+      <div class="hud-actions">
+        <button id="hud-overview-btn" class="icon-button" aria-label="上帝视角" aria-pressed="false" title="上帝视角 · 俯瞰大山" draggable="false"></button>
+        <button id="hud-sound-btn" class="icon-button sound-button" aria-label="声音开关" title="声音开关" draggable="false"></button>
+        <button id="hud-perf-btn" class="icon-button" aria-label="性能监控" title="性能监控" draggable="false">⚙</button>
+        <button id="hud-help-btn" class="icon-button" aria-label="玩法指南" title="玩法指南" draggable="false">?</button>
+        <button id="hud-pause-btn" class="icon-button" aria-label="游戏菜单" title="游戏菜单" draggable="false"></button>
+      </div>
+      <div id="hud-mountains" class="hud-card hud-mountains">
+        <div class="mountain-row">
+          <div class="mountain-label">
+            <span>太行山</span>
+            <strong id="hud-taihang-pct">0.00%</strong>
+          </div>
+          <div class="meter-bar small-bar">
+            <div id="hud-taihang-fill" class="meter-fill fill-taihang"></div>
+          </div>
+        </div>
+        <div class="mountain-row">
+          <div class="mountain-label">
+            <span>王屋山</span>
+            <strong id="hud-wangwu-pct">封锁中</strong>
+          </div>
+          <div class="meter-bar small-bar">
+            <div id="hud-wangwu-fill" class="meter-fill fill-wangwu"></div>
+          </div>
+        </div>
+        <div id="hud-goal-box" class="goal-box"></div>
+        <button id="goal-toggle" class="goal-caret" type="button" aria-label="展开当前目标" aria-expanded="false" aria-controls="hud-goal-box" draggable="false">▾</button>
+      </div>
+    </aside>
+
+    <section id="tutorial-guide" class="tutorial-guide" aria-label="老愚公的新手指导" hidden>
+      <div class="tutorial-guide-header">
+        <span class="tutorial-guide-name">老愚公指引 · <span id="tutorial-step"></span></span>
+        <button id="tutorial-skip" type="button">跳过教程</button>
+      </div>
+      <div class="tutorial-guide-goal">
+        <strong id="tutorial-title"></strong>
+        <span id="tutorial-progress"></span>
+      </div>
+      <p id="tutorial-text"></p>
+      <div id="tutorial-bearing" class="tutorial-bearing" aria-hidden="true" hidden>
+        <span id="tutorial-arrow">▲</span><span id="tutorial-distance"></span>
+      </div>
+    </section>
+    <div id="tutorial-markers" class="tutorial-markers" aria-hidden="true"></div>
+    <div id="story-notice" class="story-notice" role="status" aria-live="polite" hidden></div>
+
+    <!-- Performance Monitor (F3) -->
+    <div id="perf-panel" class="perf-panel" hidden>
+      <div class="perf-header">
+        <strong>性能监控 (F3)</strong>
+        <button id="perf-close" class="tiny-button">×</button>
+      </div>
+      <div id="perf-metrics" class="perf-metrics"></div>
+      <div class="perf-actions">
+        <button id="perf-quality-toggle" class="tiny-button">切换画质</button>
+      </div>
+    </div>
+
+    <!-- Context Interact Prompt -->
+    <div id="context-prompt" class="context-prompt" hidden></div>
+
+    <!-- Bottom Minecraft-Style Hotbar (Slots 1-7 + Hub + Machine Build) -->
+    <div id="bottom-dock" class="hotbar-dock">
+      <div id="hotbar-selected-name" class="hotbar-selected-name" hidden>徒手采掘</div>
+      <div class="hotbar-row">
+        <div id="hotbar-slots" class="hotbar-slots" role="group" aria-label="随身快捷栏"></div>
+        <div class="dock-extras">
+          <button id="dock-hub-btn" class="dock-btn" title="工程总署 / 仓库 / 装备 / 制作 / 子孙"><span>📋</span><small>工程</small></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Machine Build & Reclaim Dock -->
+    <div id="build-dock" class="build-dock" hidden>
+      <div id="build-status-line" class="build-status-line">准星对准平整地面选择位置</div>
+      <div id="build-palette" class="build-palette"></div>
+      <div class="build-controls">
+        <button id="build-confirm-btn" class="primary">确认放置</button>
+        <button id="build-exit-btn" class="danger-button">退出</button>
+      </div>
+    </div>
+
+    <div id="overview-markers" hidden>
+      <span class="overview-marker" data-mountain="taihang" hidden></span>
+      <span class="overview-marker" data-mountain="wangwu" hidden></span>
+    </div>
+
+    <!-- God's-Eye Overview Control Bar -->
+    <div id="overview-bar" class="overview-bar" hidden>
+      <div class="overview-hint">
+        <span class="desktop-only">上帝视角 · 左键拖拽平移 · 右键拖拽旋转 · 滚轮缩放</span>
+        <span class="touch-only">上帝视角 · 单指拖拽平移 · 双指捏合缩放</span>
+      </div>
+      <div class="overview-controls">
+        <div class="overview-presets" role="group" aria-label="俯瞰视角预设">
+          <button type="button" class="secondary overview-preset-btn" data-overview-preset="panorama">全景</button>
+          <button type="button" class="secondary overview-preset-btn" data-overview-preset="topdown">正俯视</button>
+          <button type="button" class="secondary overview-preset-btn" data-overview-preset="taihang">太行山</button>
+          <button type="button" class="secondary overview-preset-btn" data-overview-preset="wangwu">王屋山</button>
+          <button type="button" class="secondary overview-preset-btn" data-overview-preset="village">愚公村</button>
+        </div>
+        <div class="overview-zoom-group">
+          <button type="button" id="overview-zoom-in" class="secondary overview-zoom-btn" aria-label="放大" title="放大">＋</button>
+          <button type="button" id="overview-zoom-out" class="secondary overview-zoom-btn" aria-label="缩小" title="缩小">－</button>
+        </div>
+        <button type="button" id="overview-exit-btn" class="primary overview-exit-btn">返回第一人称</button>
+      </div>
+    </div>
+
+    <!-- Mobile Touch Controls -->
+    <div class="touch-only touch-controls">
+      <div id="joystick" aria-label="移动摇杆">
+        <div class="joystick-guide" aria-hidden="true">✛</div>
+        <div id="joystick-knob"></div>
+      </div>
+      <div class="touch-actions">
+        <button id="touch-jump" aria-label="跳跃"><span>↑</span><small>跳跃</small></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Unified Engineering / Village Chief / Workbench / Furnace / Enchant Modal -->
+  <div id="hub-modal" class="modal-layer" hidden>
+    <section class="dialog shop-dialog" role="dialog" aria-modal="true" aria-labelledby="hub-title">
+      <div class="dialog-heading">
+        <h2 id="hub-title">愚公移山工程总署</h2>
+        <div class="shop-gold-pill">
+          <span id="hub-gold-val">0</span> 金 · 铁锭 <span id="hub-iron-val">0</span> · 金锭 <span id="hub-gold-ingot-val">0</span>
+        </div>
+        <button class="close-button" data-close="hub-modal" aria-label="关闭">×</button>
+      </div>
+      <div class="shop-tabs" role="tablist">
+        <button role="tab" data-hub-tab="storage" aria-selected="true">仓库</button>
+        <button role="tab" data-hub-tab="equip" aria-selected="false">装备</button>
+        <button role="tab" data-hub-tab="craft" aria-selected="false">制作</button>
+        <button role="tab" data-hub-tab="crew" aria-selected="false">子孙</button>
+      </div>
+      <div id="hub-body" class="shop-body"></div>
+    </section>
+  </div>
+
+  <!-- Relay Station Modal -->
+  <div id="station-modal" class="modal-layer" hidden>
+    <section class="dialog station-dialog" role="dialog" aria-modal="true" aria-labelledby="station-title">
+      <div class="dialog-heading">
+        <h2 id="station-title">中转站管理</h2>
+        <div class="dialog-heading-actions">
+          <button id="station-help-btn" class="close-button station-help-toggle" type="button" aria-label="中转站图解说明" aria-expanded="false" title="查看图解说明">?</button>
+          <button class="close-button" data-close="station-modal" aria-label="关闭">×</button>
+        </div>
+      </div>
+      <div id="station-body"></div>
+    </section>
+  </div>
+
+  <!-- Pause Modal -->
+  <div id="pause-modal" class="modal-layer pause-layer" hidden>
+    <section class="dialog pause-dialog" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <h2 id="pause-title">工程暂停</h2>
+      <p id="pause-summary">太行山与王屋山正在等待开挖</p>
+      <button id="resume-button" class="primary">返回工程现场</button>
+      <button id="save-button" class="secondary">立即保存进度</button>
+      <button id="pause-quality-btn" class="secondary">切换画质（当前：高）</button>
+      <button id="pause-dev-btn" class="secondary dev-only" aria-expanded="false" aria-controls="dev-options-panel">开发者选项（加金币）</button>
+      <div id="dev-options-panel" class="dev-options-panel dev-only" hidden>
+        <div class="dev-options-title">开发者快捷加金币</div>
+        <div class="dev-gold-grid">
+          <button type="button" class="secondary dev-gold-btn" data-dev-gold="1000">+1,000 金</button>
+          <button type="button" class="secondary dev-gold-btn" data-dev-gold="10000">+10,000 金</button>
+          <button type="button" class="secondary dev-gold-btn" data-dev-gold="100000">+100,000 金</button>
+          <button type="button" class="secondary dev-gold-btn" data-dev-gold="1000000">+1,000,000 金</button>
+        </div>
+      </div>
+      <button id="return-home-btn" class="secondary">保存并返回标题</button>
+      <div class="pause-stats">
+        <span>增量存档自动保存于本机浏览器</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Help Modal -->
+  <div id="help-modal" class="modal-layer" hidden>
+    <section class="dialog help-dialog" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="dialog-heading">
+        <h2 id="help-title">愚公移山 · 玩法与操作指南</h2>
+        <button class="close-button" data-close="help-modal" aria-label="关闭">×</button>
+      </div>
+      <div class="help-list">
+        <div>
+          <strong>开荒与装备</strong>
+          <p>先砍伐村旁的树木获取原木，树木会自动再生。到村口的工程工作台制作木镐和石镐，再进入太行山开采煤炭、铁矿等资源。在村营熔炉冶炼矿石后，可以制作更好的镐、铁轨、矿车和中转站。</p>
+        </div>
+        <div>
+          <strong>第一人称操作与上帝视角</strong>
+          <p>从底部随身栏切换工具和设施。瞄准目标挖掘，或选中设施后瞄准放置位置。打开底部「工程」管理装备、仓库和子孙，点右上角眼睛图标可俯瞰两座山。</p>
+          <p class="touch-only">用左下摇杆移动，滑动屏幕转动视角。轻点屏幕放置或交互，长按挖掘，点右下圆键跳跃。</p>
+        </div>
+        <div>
+          <strong>售卖与铁路物流</strong>
+          <p>在「制作」页打造矿车，用铁轨把前线中转站连到村口主售卖点，或经下游中转站接力运货。点开出发站就能派出背包矿车、给运行中的车扩容，也能让载货车送完这趟后收回。</p>
+        </div>
+        <div>
+          <strong>愚公子孙与工程机械</strong>
+          <p>召集愚公子孙，让他们自主采矿、运送物资。在「子孙」页把子孙的工具一路升级到挖掘机、深层凿岩钻机和愚公神机，就能高速平山、优先开采高处山体！</p>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- Victory Modal -->
+  <div id="victory-modal" class="modal-layer" hidden>
+    <section class="dialog victory-dialog" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+      <div class="dialog-heading">
+        <h2 id="victory-title">移山大功告成！</h2>
+        <button class="close-button" data-close="victory-modal" aria-label="关闭">×</button>
+      </div>
+      <p>太行山与王屋山已被愚公工程队彻底夷为平地！</p>
+      <div id="victory-dialogue" class="victory-dialogue"></div>
+      <div id="victory-stats" class="victory-stats"></div>
+      <button id="victory-freebuild-btn" class="primary">继续自由建造模式</button>
+      <button id="victory-home-btn" class="secondary">返回标题界面</button>
+    </section>
+  </div>
+
+
+
+</body>
+</html>

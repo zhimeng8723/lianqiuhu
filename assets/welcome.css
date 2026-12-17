@@ -1,0 +1,44 @@
+#glasses-toggle {
+  gap: 7px; border-radius: 0 8px 8px 0; color: #adf7f4; font-weight: 700; white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+#glasses-toggle[data-active="true"] { color: #12343e; background: #96eae7; }
+.world-icon {
+  position: relative; flex: none; width: 14px; height: 16px;
+  border: 1.5px solid currentColor; border-radius: 7px 7px 2px 2px;
+}
+.world-icon::after {
+  position: absolute; top: 6px; right: 2px; width: 3px; height: 3px;
+  background: currentColor; border-radius: 50%; content: "";
+}
+.arrival-visor {
+  position: absolute; z-index: 12; inset: 0; overflow: hidden;
+}
+#visor-sweep { display: block; width: 100%; height: 100%; }
+body:has(#arrival-visor:not([hidden])) :is(.top,.hud,#visitor-names,.vignette) { visibility: hidden; }
+
+#collect-station-ticket {
+  display: inline-flex; align-items: center; gap: 8px; color: #302015;
+  background: #ffdb93; border-color: #fff0c5; font-weight: 750;
+}
+#collect-station-ticket i {
+  width: 14px; height: 10px; background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 36%, 86% 50%, 100% 64%, 100% 100%, 0 100%, 0 64%, 14% 50%, 0 36%);
+}
+#collect-station-ticket small { padding-inline-start: 6px; border-inline-start: 1px solid #7452307d; }
+.welcome-route {
+  --route-color: #91f2f2;
+  display: grid; gap: 1px; width: fit-content; max-width: 100%; margin-top: 6px;
+  padding: 6px 10px; border: 1px solid #98e9e73d; border-left: 3px solid var(--route-color);
+  border-radius: 8px; color: #efffff; background: #173647e8; pointer-events: none;
+  font-size: 12px; line-height: 1.42;
+}
+.welcome-route strong { color: var(--route-color); font-weight: 700; }
+.station-actions { display: flex; align-items: center; gap: 6px; }
+.station-actions:not(:has(button:not([hidden]))) { display: none; }
+.station-actions button { min-height: 44px; padding: 0 12px; }
+.hud-actions:has(.station-actions #train-trial:not([hidden])) { --toolbar-space: 108px; }
+#activity:not(.boarding) #activity-back {
+  top: auto; bottom: var(--bottom); width: auto; padding-inline: 14px;
+  border-radius: 22px; font-size: 14px;
+}

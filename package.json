@@ -1,0 +1,10 @@
+{
+  "name": "lianqiu-lake-player-one",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:static": "node tools/build-static.cjs",
+    "dev": "node tools/dev-server.cjs",
+    "test": "node --test"
+  }
+}

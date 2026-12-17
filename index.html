@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173835">
+  <title>练秋湖漫游 · 上海青浦</title>
+  <link rel="stylesheet" href="./assets/ui.css?vehicles=1&amp;d7-entry-removed=1&amp;rain-blackout=1&amp;c1-partner=3&amp;pixel-games=1&amp;v=loading-1&amp;ring-road=1&amp;royale=1&amp;view-range=1&amp;world-ui=1&amp;settings=1&amp;sight=1&amp;floor-battle=1&amp;sakura-town=3&amp;music-playlist=1&amp;garden=1&amp;fullscreen=1&amp;landscape=1">
+  <link rel="stylesheet" href="./assets/welcome.css?v=sunglasses-1">
+  <link rel="stylesheet" href="./assets/virtual-visor.css?villagers=1&amp;lake-polish=1&amp;v=expo-rides-1&amp;landscape=1">
+  <script defer src="./assets/renderer.js?vehicles=3&amp;tree-lod=1&amp;district-motion=1&amp;monster-native=1&amp;lake-polish=1&amp;hill-flora=1&amp;f-expo=3&amp;a-paint=1&amp;v=94a731548&amp;flag=1&amp;view-range=1&amp;world-ui=1&amp;sakura-town=7&amp;c-cyber=2&amp;perf=4"></script>
+  <script defer src="./assets/district-light.js?v=94a731548"></script>
+  <script defer src="./activities/sakura-town/runtime/assets/park-art.js?petals=1&amp;v=cherry-boughs-1"></script>
+  <script defer src="./assets/spatial-lod.js?tree-lod=3&amp;district-motion=1&amp;monster-native=1&amp;v=lake-visibility-2&amp;view-range=1&amp;pixel-town=1&amp;virtual-lod=1&amp;perf=6"></script>
+  <script defer src="./assets/lake-life.js?district-motion=1&amp;v=1"></script>
+  <script defer src="./assets/render-settings.js?tree-lod=3&amp;petals=1&amp;district-motion=1&amp;monster-native=1&amp;lake-polish=1&amp;hill-flora=1&amp;launch=2&amp;lift=2&amp;h-marina=1&amp;f-expo=4&amp;a-paint=2&amp;g-clouds=1&amp;a-garden=4&amp;v=lake-district-2&amp;welcome=1&amp;mirror-region=1&amp;view-range=1&amp;world-ui=1&amp;virtual-trials=1&amp;royale-aerial=1&amp;hologram=1&amp;pixel-town=1&amp;sakura-town=6&amp;c-cyber=5&amp;pixel-clouds=2&amp;b-ink=2&amp;g-frontline=1&amp;h-circuit=1&amp;virtual-lod=1&amp;district-blend=1&amp;perf=6&amp;auto-quality=2&amp;reflection-cache=1"></script>
+  <script defer src="./assets/lake-shaders.js?vehicles=3&amp;tree-lod=1&amp;petals=1&amp;lake-polish=1&amp;hill-flora=1&amp;launch=2&amp;lift=2&amp;h-marina=1&amp;f-expo=3&amp;a-paint=2&amp;g-clouds=1&amp;a-garden=4&amp;v=lake-restore-1&amp;mirror-region=1&amp;view-range=1&amp;hologram=1&amp;sakura-town=7&amp;c-cyber=3&amp;pixel-clouds=2&amp;b-ink=3&amp;g-frontline=1&amp;virtual-lod=1&amp;district-blend=1&amp;reflection-cache=1"></script>
+  <script defer src="./assets/lake-post.js?lake-polish=1&amp;a-garden=2&amp;v=lake-region-1&amp;sakura-town=6&amp;c-cyber=4&amp;pixel-clouds=2&amp;b-ink=2&amp;district-blend=1&amp;perf=5"></script>
+  <script defer src="./assets/webgpu.js?vehicles=3&amp;district-motion=1&amp;monster-native=1&amp;lake-polish=1&amp;launch=2&amp;lift=2&amp;h-marina=1&amp;f-expo=3&amp;a-paint=2&amp;g-clouds=1&amp;a-garden=4&amp;v=lake-district-2&amp;welcome=1&amp;perf=5&amp;mirror-region=1&amp;view-range=1&amp;world-ui=1&amp;virtual-trials=1&amp;royale-aerial=1&amp;hologram=1&amp;pixel-town=1&amp;sakura-town=7&amp;c-cyber=5&amp;pixel-clouds=2&amp;b-ink=2&amp;g-frontline=1&amp;virtual-lod=1&amp;reflection-cache=1"></script>
+  <script defer src="./assets/webgl.js?vehicles=3&amp;tree-lod=1&amp;petals=1&amp;district-motion=1&amp;monster-native=1&amp;lake-polish=1&amp;hill-flora=1&amp;launch=2&amp;lift=2&amp;h-marina=1&amp;f-expo=3&amp;a-paint=1&amp;g-clouds=1&amp;a-garden=4&amp;v=lake-district-2&amp;welcome=1&amp;perf=5&amp;mirror-region=1&amp;view-range=1&amp;world-ui=1&amp;virtual-trials=1&amp;royale-aerial=1&amp;hologram=1&amp;pixel-town=1&amp;sakura-town=7&amp;c-cyber=5&amp;pixel-clouds=2&amp;b-ink=3&amp;g-frontline=1&amp;virtual-lod=1&amp;district-blend=1&amp;reflection-cache=1&amp;texture-cors=1"></script>
+  <script defer src="./assets/urban-quarter.js?v=94a731548&amp;g-frontline=1"></script>
+  <script defer src="./assets/plan.js?v=e-court-1&amp;sakura-gate=1&amp;f-rail=1"></script>
+  <script defer src="./assets/architecture.js?h-marina=1&amp;a-paint=2&amp;v=e-court-1&amp;floor-battle=1&amp;pixel-town=1&amp;sakura-town=3"></script>
+  <script defer src="./assets/hill-garden.js?v=2"></script>
+  <script defer src="./assets/ink-town.js?tree-lod=1&amp;lake-polish=1&amp;v=2"></script>
+  <script defer src="./assets/sakura-district.js?tree-lod=1&amp;petals=1&amp;v=cherry-boughs-1&amp;virtual-lod=1"></script>
+  <script defer src="./assets/cyber-district.js?v=6"></script>
+  <script defer src="./assets/harbor-circuit.js?lake-polish=1&amp;h-marina=1&amp;v=1&amp;walk=1"></script>
+  <script defer src="./assets/clockwork-expo.js?v=4"></script>
+  <script defer src="./assets/plaza-station.js?v=94a731548"></script>
+  <script defer src="./assets/station-halls.js?monster-native=1&amp;v=94a731548&amp;pixel-town=1"></script>
+  <script defer src="./assets/fountain-court.js?monster-native=1&amp;lift=3&amp;v=94a731548"></script>
+  <script defer src="./assets/island.js?monster-native=1&amp;v=94a731548&amp;gomoku=1"></script>
+  <script defer src="./assets/campus.js?villagers=1&amp;tree-lod=1&amp;d7-entry-removed=1&amp;petals=1&amp;monster-native=1&amp;lake-polish=1&amp;rain-blackout=1&amp;c1-partner=3&amp;hill-flora=1&amp;launch=2&amp;lift=2&amp;h-marina=1&amp;f-expo=4&amp;a-paint=2&amp;a-garden=4&amp;pixel-games=1&amp;v=g-demolition-4&amp;f-rail=1&amp;royale=1&amp;welcome=2&amp;virtual-trials=1&amp;cf-display=1&amp;kart-display=1&amp;hologram=1&amp;floor-battle=1&amp;pixel-town=1&amp;sakura-town=8&amp;g-landmarks=1&amp;pixel-clouds=1&amp;garden=1&amp;b-ink=3&amp;g-frontline=1&amp;c-cyber=5&amp;h-circuit=1&amp;virtual-lod=1&amp;district-blend=1&amp;walk=1"></script>
+  <script defer src="./assets/pixel-villagers.js?v=1"></script>
+  <script defer src="./assets/pixel-villager-models.js?v=1"></script>
+  <script defer src="./assets/orientation.js?v=94a731548&amp;fullscreen=1&amp;landscape=1"></script>
+  <script defer src="./assets/music.js?v=94a731548&amp;bgm=3&amp;station-cue=1&amp;playlist=3&amp;vehicles=1"></script>
+  <script defer src="./assets/tour.js?vehicles=4&amp;villagers=1&amp;tree-lod=3&amp;d7-entry-removed=1&amp;monster-rise=native1&amp;lake-polish=1&amp;rain-blackout=1&amp;c1-partner=3&amp;launch=2&amp;lift=2&amp;f-expo=4&amp;a-paint=2&amp;a-garden=2&amp;c-cyber=2&amp;g-clouds=1&amp;pixel-games=1&amp;v=loading-1&amp;ring-road=1&amp;royale=1&amp;ultra=1&amp;debug=1&amp;welcome=2&amp;perf=4&amp;view-range=1&amp;table-input=1&amp;world-ui=1&amp;virtual-trials=1&amp;settings=1&amp;sight=1&amp;cf-gate=5&amp;royale-campus=3&amp;trial-hold=1&amp;visor=3&amp;royale-flow=8&amp;royale-aerial=1&amp;hologram=1&amp;floor-battle=1&amp;pixel-town=1&amp;sakura-town=8&amp;g-landmarks=1&amp;labels=3&amp;garden=1&amp;g-frontline=1&amp;b-ink=3&amp;h-circuit=1&amp;district=1&amp;district-blend=1&amp;auto-quality=2&amp;landscape=1&amp;fps=1&amp;walk=1&amp;reflection-cache=1&amp;texture-cors=1"></script>
+</head>
+<body>
+  <button id="enter-fullscreen" class="glass" type="button" aria-label="进入全屏" hidden>全屏</button>
+  <audio id="park-music" src="./assets/autumn-lake-calm.mp3" preload="none"></audio>
+  <button id="lift-sign" type="button" aria-label="前往太空电梯发射场" aria-haspopup="dialog" hidden>
+    <small>S1　 /　 南二门　 ·　 ORBITAL LIFT</small>
+    <strong>前往太空电梯发射场 <span>↗</span></strong>
+  </button>
+  <div id="scene-input" tabindex="-1" aria-label="练秋湖园区三维场景"><canvas id="scene"></canvas></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div id="visor-overlay" aria-hidden="true">
+    <i class="lens-corner"></i><i class="lens-corner"></i><i class="lens-corner"></i><i class="lens-corner"></i>
+  </div>
+  <div id="district-notice" role="status" aria-live="polite" hidden></div>
+  <canvas id="visitor-names" aria-hidden="true" hidden></canvas>
+  <header class="top">
+    <div class="place-panel">
+      <div id="vehicle-gauge" class="glass" hidden>
+        <span id="vehicle-name"></span><strong id="vehicle-value"></strong>
+      </div>
+      <div id="landmark-card" class="landmark-card glass">
+        <details id="place-details">
+          <summary><span id="location-label" class="eyebrow"></span><strong id="location-name" aria-live="polite"></strong></summary>
+          <p id="location-note"></p>
+        </details>
+        <div id="rail-trip" hidden>
+          <progress id="rail-progress" max="1" value="0" aria-label="本段行程"></progress>
+          <button id="next-station" type="button">直达下一站 →</button>
+        </div>
+      </div>
+      <p id="welcome-route" class="welcome-route" hidden>
+        <strong id="welcome-destination" role="status"></strong><span id="welcome-distance"></span>
+        <span id="welcome-direction"></span>
+      </p>
+    </div>
+    <div class="top-actions">
+      <div id="presence" class="presence glass" hidden>
+        <span id="online-count" role="status"></span>
+        <button id="open-chat" type="button" aria-controls="chat-compose" aria-expanded="false" aria-keyshortcuts="Enter" hidden>聊天</button>
+        <button id="online-retry" type="button" hidden>重连</button>
+      </div>
+      <button id="map-button" type="button" class="map-card glass" aria-haspopup="dialog">
+        <canvas id="map" width="320" height="156" aria-hidden="true"></canvas>
+        <canvas id="visor-map" width="192" height="192" aria-hidden="true"></canvas>
+        <span>地图</span>
+      </button>
+      <div class="settings-wrap">
+        <button id="settings-button" class="glass" type="button" aria-expanded="false" aria-controls="settings-panel">设置</button>
+        <div id="settings-panel" class="settings-panel glass" role="group" aria-label="游览设置" hidden>
+          <button id="music-toggle" type="button" aria-label="背景音乐" aria-pressed="true">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17V6l11-3v11M9 9l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="15" rx="3" ry="2"/></svg>
+            <span>音乐开</span>
+          </button>
+          <div class="music-playlist" role="group" aria-label="背景音乐轮播">
+            <button id="music-prev" type="button" aria-label="上一首背景音乐" title="上一首">‹</button>
+            <span id="music-track-name" class="music-track-name" aria-live="polite">秋湖微光 · 1/3</span>
+            <button id="music-next" type="button" aria-label="下一首背景音乐" title="下一首">›</button>
+          </div>
+          <div class="quality-wrap">
+            <button id="quality" class="quality-control" type="button" aria-expanded="false" aria-controls="quality-menu" disabled>
+              <span>画质</span><strong id="quality-choice">自动</strong><small id="quality-backend"></small>
+            </button>
+            <div id="quality-menu" class="quality-menu" role="group" aria-label="选择画质" hidden>
+              <button type="button" data-quality="auto" aria-pressed="true" title="开局根据设备选择画质，本次游览保持不变">自动</button>
+              <button type="button" data-quality="low" aria-pressed="false">流畅</button>
+              <button type="button" data-quality="balanced" aria-pressed="false">均衡</button>
+              <button type="button" data-quality="high" aria-pressed="false">高画质</button>
+              <button type="button" data-quality="ray" aria-pressed="false" title="屏幕空间光线追踪 · 湖面反射与接触阴影" hidden>极高画质</button>
+            </div>
+          </div>
+          <div class="view-distance">
+            <div class="view-distance-label" id="frame-rate-label">
+              <span>帧率上限</span><strong id="frame-rate-value">不限</strong>
+            </div>
+            <div id="frame-rate-options" class="view-distance-options" role="group" aria-labelledby="frame-rate-label">
+              <button type="button" data-frame-rate="30" aria-pressed="false">30</button>
+              <button type="button" data-frame-rate="45" aria-pressed="false">45</button>
+              <button type="button" data-frame-rate="60" aria-pressed="false">60</button>
+              <button type="button" data-frame-rate="0" aria-pressed="true">不限</button>
+            </div>
+          </div>
+          <div class="view-distance">
+            <div class="view-distance-label" id="view-distance-label">
+              <span>视距</span><strong id="view-distance-value">全景</strong>
+            </div>
+            <div id="view-distance-options" class="view-distance-options" role="group" aria-labelledby="view-distance-label">
+              <button type="button" data-view-distance="near" aria-pressed="false">近</button>
+              <button type="button" data-view-distance="medium" aria-pressed="false">中</button>
+              <button type="button" data-view-distance="far" aria-pressed="false">远</button>
+              <button type="button" data-view-distance="max" aria-pressed="true">最远</button>
+            </div>
+          </div>
+          <button id="scenic-mode" type="button" aria-keyshortcuts="H" hidden>纯净看景</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <p id="orientation-status" role="status" aria-live="polite" hidden>画面已横屏，请把手机横过来</p>
+
+  <main id="intro" class="intro">
+    <p class="eyebrow"><span></span> 上海 · 青浦</p>
+    <h1>练秋湖<span>小镇</span></h1>
+    <p class="subtitle">华为练秋湖研发中心 · 3D 园区漫游</p>
+    <label class="nickname glass" for="nickname">联机昵称 <input id="nickname" maxlength="32" autocomplete="nickname" placeholder="输入昵称"></label>
+    <div class="tour-entries">
+      <button id="online-start" class="primary" type="button" disabled>联机游览 <span aria-hidden="true">↗</span></button>
+      <button id="start" class="glass" type="button" disabled>单人游览</button>
+    </div>
+    <p class="hint"><span class="desktop-hint">WASD 移动 · 空格跳跃 · 点击画面锁定鼠标</span><span class="touch-hint">左侧摇杆移动 · 右侧按钮跳跃 · 拖动视角</span></p>
+    <div id="loading-card" class="loading-card" role="status" aria-live="polite">
+      <span class="loading-orbit" aria-hidden="true"></span>
+      <div><strong id="status">正在准备园区…</strong><p id="loading-detail">首次进入需要一点时间，请稍候</p></div>
+    </div>
+  </main>
+
+  <div id="arrival-visor" class="arrival-visor" aria-hidden="true" hidden>
+    <canvas id="visor-reality" width="1" height="1" hidden></canvas>
+    <canvas id="visor-sweep" width="1" height="1"></canvas>
+    <img id="visor-prop" src="./assets/player-sunglasses.webp" alt="" hidden>
+  </div>
+  <section id="hud" class="hud" aria-label="漫游控制" hidden>
+    <section id="chat" aria-label="同游聊天" hidden>
+      <div id="chat-log" role="log" aria-label="本房间消息"></div>
+      <div id="chat-compose" class="glass" hidden>
+        <form id="chat-form">
+          <input id="chat-message" aria-label="聊天内容" maxlength="192" placeholder="和同房游客说句话…" autocomplete="off" enterkeyhint="send" required>
+          <button class="primary" type="submit">发送</button>
+          <button id="close-chat" type="button" aria-label="收起聊天">×</button>
+        </form>
+        <p id="chat-error" role="status"></p>
+      </div>
+    </section>
+    <button id="royale-trial" class="landmark-trial" type="button" aria-haspopup="dialog" hidden>
+      <small>G 区 · G11 临轨广场</small><strong>进入联机吃鸡试炼 <span class="desktop-hint">按 F</span><span class="touch-hint" aria-hidden="true">→</span></strong>
+    </button>
+    <button id="rain-trial" class="landmark-trial" type="button" aria-haspopup="dialog" hidden>
+      <small>G 区 · G2 二层横街</small><strong>雨幕断电 · 单人战役 <span class="desktop-hint">按 F</span><span class="touch-hint" aria-hidden="true">→</span></strong>
+    </button>
+    <button id="cf-trial" class="landmark-trial" type="button" aria-haspopup="dialog" hidden>
+      <small>G 区 · 六角厅广场</small><strong>进入 CF 试炼 <span class="desktop-hint">按 F</span><span class="touch-hint" aria-hidden="true">→</span></strong>
+    </button>
+    <button id="bridge-trial" class="landmark-trial" type="button" aria-haspopup="dialog" hidden>
+      <small>中央大桥 · 北桥头</small><strong>进入攻守桥试炼 <span class="desktop-hint">按 F</span><span class="touch-hint" aria-hidden="true">→</span></strong>
+    </button>
+    <button id="monster-trial" class="landmark-trial" type="button" aria-haspopup="dialog" hidden>
+      <small>月亮桥 · 桥心</small><strong>进入怪兽试炼 <span class="desktop-hint">按 F</span><span class="touch-hint" aria-hidden="true">→</span></strong>
+    </button>
+    <button id="garden-trial" class="landmark-trial" type="button" aria-haspopup="dialog" hidden>
+      <small>A 区 · A6 林荫道</small><strong>庭院对决 <span class="desktop-hint">按 F</span><span class="touch-hint" aria-hidden="true">→</span></strong>
+    </button>
+    <button id="minecraft-trial" class="landmark-trial" type="button" aria-haspopup="dialog" hidden>
+      <small>E 区 · E1 二楼庭院</small><strong>进入方境 <span class="desktop-hint">按 F</span><span class="touch-hint" aria-hidden="true">→</span></strong>
+    </button>
+    <button id="minecraft-moba-trial" class="landmark-trial" type="button" aria-haspopup="dialog" hidden>
+      <small>E 区 · 溪谷花园</small><strong>进入方块峡谷 <span class="desktop-hint">按 F</span><span class="touch-hint" aria-hidden="true">→</span></strong>
+    </button>
+    <button id="yugong-trial" class="landmark-trial" type="button" aria-haspopup="dialog" hidden>
+      <small>E 区 · 山顶工地</small><strong>进入愚公移山 <span class="desktop-hint">按 F</span><span class="touch-hint" aria-hidden="true">→</span></strong>
+    </button>
+    <button id="lift-trial" class="landmark-trial" type="button" aria-haspopup="dialog" hidden>
+      <small>南二门 · S1</small><strong>前往太空电梯发射场 <span class="desktop-hint">按 F</span><span class="touch-hint" aria-hidden="true">→</span></strong>
+    </button>
+    <button id="sakura-town-trial" class="landmark-trial" type="button" aria-haspopup="dialog" hidden>
+      <small>D 区 · 樱花小镇</small><strong>进入樱花灯会 <span class="desktop-hint">按 F</span><span class="touch-hint" aria-hidden="true">→</span></strong>
+    </button>
+    <button id="kart-trial" class="landmark-trial" type="button" aria-haspopup="dialog" hidden>
+      <small>H 区 · 屋顶广场</small><strong>进入跑跑卡丁车试炼 <span class="desktop-hint">按 F</span><span class="touch-hint" aria-hidden="true">→</span></strong>
+    </button>
+    <button id="expo-board" class="landmark-trial" type="button" aria-keyshortcuts="F E" hidden>
+      <small id="expo-site"></small><strong><b id="expo-action"></b> <span class="desktop-hint">按 F</span><span class="touch-hint" aria-hidden="true">→</span></strong>
+    </button>
+    <div class="hud-navigation">
+      <div id="joystick" class="joystick" aria-label="移动摇杆" hidden><span></span></div>
+      <p id="controls" class="controls" role="status"></p>
+      <div class="hud-actions">
+        <button id="jump" class="glass" type="button" hidden>跳跃</button>
+        <button id="talk-villager" class="primary" type="button" aria-haspopup="dialog" aria-keyshortcuts="E" hidden>
+          <span id="villager-prompt"></span><small class="desktop-hint">按 E</small>
+        </button>
+        <button id="open-table" class="primary" type="button" aria-haspopup="dialog" hidden>五子棋</button>
+        <button id="collect-station-ticket" class="primary" type="button" hidden>
+          <i aria-hidden="true"></i>领取方块车票 <small class="desktop-hint">E</small>
+        </button>
+        <div class="station-actions">
+          <button id="station-ride" class="glass" type="button" hidden>乘车游览</button>
+          <button id="train-trial" class="primary" type="button" hidden>方块小火车 <small class="desktop-hint">按 F</small></button>
+        </div>
+        <button id="collect-treasure" class="primary" type="button" hidden>拾取宝箱</button>
+        <div id="vehicle-pedals" hidden>
+          <button id="vehicle-drift" type="button" class="glass">漂移</button>
+          <button id="vehicle-brake" type="button" class="glass">刹车</button>
+          <button id="vehicle-down" type="button" class="glass">下降</button>
+          <button id="vehicle-up" type="button" class="glass">上升</button>
+        </div>
+        <button id="mode-action" class="primary" type="button" hidden></button>
+        <div class="toolbar glass">
+          <button id="vehicle-button" type="button" aria-expanded="false" aria-controls="vehicle-panel" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M3 10h6l3 2 3-2h6M12 14v7"/></svg>
+            <span>载具</span>
+          </button>
+          <button id="expo-camera" type="button" aria-keyshortcuts="V" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span id="expo-camera-label">切换视角</span>
+          </button>
+          <button id="glasses-toggle" type="button" data-active="false" aria-pressed="false">
+            <i class="world-icon" aria-hidden="true"></i><span id="glasses-label">进入虚拟世界</span>
+          </button>
+          <button id="more-button" type="button" aria-expanded="false" aria-controls="more-panel">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+            <span>更多</span>
+          </button>
+        </div>
+        <div id="vehicle-panel" class="more-panel glass" role="group" aria-label="选择载具" hidden>
+          <button id="drive-astra" type="button" aria-keyshortcuts="1">
+            <svg aria-hidden="true" viewBox="0 0 36 24"><path d="M2 16v-3l10-2 6-6h7l3 6 5 1v4h-3M12 16h10M15 11h8l-2-5M29 6h5m-3 0v5"/><circle cx="8" cy="16" r="3.5"/><circle cx="26" cy="16" r="4"/></svg>
+            <span>ASTRA 63 赛车<small>弯道漂移 · 随时下车</small></span><kbd class="desktop-hint">1</kbd>
+          </button>
+          <button id="fly-helicopter" type="button" aria-keyshortcuts="2">
+            <svg aria-hidden="true" viewBox="0 0 36 24"><path d="M12 17C3 17 4 12 9 9l4-2h7l4 5-3 5zm11-6 9-3v3l-10 4M4 3h23M16 3v4M9 21h16M13 17v4m7-4v4M14 7v6H6"/><circle cx="32" cy="7" r="2.5"/></svg>
+            <span>直升机<small>离机自动开伞</small></span><kbd class="desktop-hint">2</kbd>
+          </button>
+          <p id="vehicle-warning" role="status" hidden>请移到开阔的平地再上车</p>
+        </div>
+        <div id="more-panel" class="more-panel glass" role="group" aria-label="更多漫游操作" hidden>
+          <div id="travel-options" class="travel-options">
+            <button id="hunt-button" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.4"/><path d="m4 17 5-5 4 4 3-3 4 4"/></svg><span>寻宝</span></button>
+            <button id="ride" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 11h14M12 4v7M8 15h1m6 0h1M8 18l-3 4m11-4 3 4M7 20h10"/></svg>搭乘小火车</button>
+            <button id="aerial" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 9 10-6 10 6zM3 13l9 5 9-5M3 17l9 5 9-5"/></svg>俯瞰园区</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button id="leave-scenic" class="glass" type="button" aria-keyshortcuts="H" hidden>恢复界面</button>
+  </section>
+
+  <dialog id="villager-dialog" aria-labelledby="villager-name" aria-describedby="villager-line">
+    <header><h2 id="villager-name"></h2><span id="villager-trade"></span></header>
+    <p id="villager-line" aria-live="polite"></p>
+    <footer>
+      <button type="button" id="villager-directions" autofocus></button>
+      <button type="button" id="villager-story"></button>
+      <button type="button" id="villager-bye">再见</button>
+    </footer>
+  </dialog>
+
+  <dialog id="table-modal" aria-label="棋桌">
+    <div class="table-stage">
+      <button id="leave-table" class="glass landmark-back" type="button" aria-label="返回棋桌旁">←</button>
+      <p role="status">正在准备桌面…</p>
+    </div>
+  </dialog>
+  <dialog id="garden-modal" data-orientation="landscape" aria-label="A 区庭院对决">
+    <button id="garden-back" class="glass landmark-back" type="button" aria-label="返回 A 区">←</button>
+    <p role="status">正在载入 A 区战场…</p>
+  </dialog>
+  <dialog id="pixel-game-modal" data-orientation="landscape" aria-label="像素小镇">
+    <button id="pixel-game-back" class="glass landmark-back" type="button" aria-label="返回像素小镇" title="返回像素小镇">←</button>
+    <p role="status">正在进入像素小镇游戏…</p>
+  </dialog>
+  <dialog id="yugong-modal" data-orientation="landscape" aria-label="山顶工地 · 愚公移山">
+    <button id="leave-yugong" class="glass landmark-back" type="button" aria-label="返回山顶" title="返回山顶">←</button>
+    <p role="status">正在载入愚公移山…</p>
+  </dialog>
+  <dialog id="royale-modal" data-orientation="landscape" aria-label="G11 临轨广场 · 联机吃鸡试炼">
+    <button id="royale-back" class="glass landmark-back" type="button" aria-label="返回临轨广场" title="返回临轨广场">←</button>
+    <p id="royale-loading" role="status">正在载入水镇赛场…</p>
+  </dialog>
+  <dialog id="rain-modal" data-orientation="landscape" aria-label="G2 二层横街 · 雨幕断电">
+    <button id="rain-back" class="glass landmark-back" type="button" aria-label="返回二层横街">←</button>
+    <p role="status">正在载入雨幕断电…</p>
+  </dialog>
+  <dialog id="cf-modal" data-orientation="landscape" aria-label="六角厅广场 · CF 试炼">
+    <button id="cf-back" class="glass landmark-back" type="button" aria-label="返回六角厅广场">←</button>
+    <p role="status">正在载入试炼…</p>
+  </dialog>
+  <dialog id="bridge-modal" data-orientation="landscape" aria-label="中央大桥北桥头 · 攻守桥试炼">
+    <button id="bridge-back" class="glass landmark-back" type="button" aria-label="返回中央大桥北桥头">←</button>
+    <p role="status">正在载入攻守桥试炼…</p>
+  </dialog>
+  <dialog id="lift-modal" data-orientation="landscape" aria-label="太空电梯发射场">
+    <button id="lift-back" type="button" title="返回南二门 (Esc)">← 返回南二门</button>
+    <p role="status">正在前往太空电梯发射场…</p>
+  </dialog>
+  <dialog id="sakura-town-modal" data-orientation="landscape" aria-label="樱花灯会">
+    <button id="sakura-town-back" class="glass landmark-back" type="button" aria-label="返回樱花小镇" title="返回樱花小镇">←</button>
+    <p role="status">正在准备樱花灯会…</p>
+  </dialog>
+  <dialog id="monster-modal" data-orientation="landscape" aria-label="中央大桥 · 怪兽试炼">
+    <p role="status">正在载入练秋湖怪兽试炼…</p>
+    <button id="monster-cancel" class="glass landmark-back" type="button" aria-label="返回月亮桥" title="返回月亮桥">←</button>
+  </dialog>
+  <dialog id="activity" data-orientation="landscape" aria-label="方块小火车">
+    <button id="activity-back" class="glass landmark-back" type="button" aria-label="返回上车站台">返回站台</button>
+    <div id="activity-surface"><p id="activity-loading" role="status">正在载入方块小火车…</p></div>
+  </dialog>
+
+  <dialog id="hunt" aria-labelledby="hunt-title">
+    <div class="guide-header"><h2 id="hunt-title">藏宝照片</h2><button id="close-hunt" class="glass close" type="button" aria-label="关闭藏宝照片">×</button></div>
+    <div class="hunt-body">
+      <figure class="hunt-print">
+        <img id="hunt-photo" width="960" height="540" alt="宝箱与周围园区景物的实景截图">
+        <figcaption><span>练秋湖 · 藏宝留影</span><span id="hunt-count"></span></figcaption>
+      </figure>
+      <div class="hunt-footer"><p id="hunt-note"></p><button id="hunt-action" class="primary" type="button"></button></div>
+    </div>
+  </dialog>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="guide-header"><h2 id="guide-title">园区导览</h2><button id="close-guide" class="glass close" type="button" aria-label="关闭导览">×</button></div>
+    <div class="guide-body">
+      <div class="guide-atlas">
+        <div class="map-tools">
+          <label>浏览分区 <select id="map-zone"></select></label>
+          <button id="map-detail" type="button" aria-pressed="false">查看分区详图</button>
+        </div>
+        <div class="map-sheet">
+          <canvas id="guide-map" width="880" height="360" aria-label="园区建筑、道路与环湖铁路"></canvas>
+          <div id="map-pins" role="group" aria-label="选择车站"></div>
+          <i id="destination-marker" aria-hidden="true"></i>
+          <i id="position-marker" aria-hidden="true"></i>
+        </div>
+        <div class="map-legend">
+          <span><i class="position-key"></i>当前位置</span><span><i class="view-key"></i>所选观景点</span><span><i class="rail-key"></i>小火车环线</span>
+          <span><i class="ring-road-key"></i>园区车行道</span><span><i class="ring-walk-key"></i>环路步行段</span><span><i class="ring-tunnel-key"></i>西南隧道</span>
+          <span id="visitor-key" hidden><i></i>其他游客</span>
+        </div>
+      </div>
+      <div class="guide-destination">
+        <label for="landmark-view">观景点</label>
+        <select id="landmark-view"></select>
+        <p id="guide-description"></p>
+        <button id="go-view" class="primary" type="button"><span id="go-view-label">前往此处</span> <span aria-hidden="true">↗</span></button>
+        <p class="guide-note">建筑位置依据<a href="https://e.huawei.com/marketingcloud/pep/asset/20000001/Material/a30ef6db34a6498d9f3a856eab37ebfa/M3T1A669N1172496567271170099/上海华为练秋湖研发中心-地图to%20G2.pdf#page=2" target="_blank" rel="noopener noreferrer">华为园区指南</a>，楼高、外立面和庭园细部为近似表现。</p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

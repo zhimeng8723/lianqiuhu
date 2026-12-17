@@ -1,0 +1,225 @@
+.spider-effects {
+  position: fixed;
+  inset: 0;
+  z-index: 1120;
+  pointer-events: none;
+  overflow: hidden;
+  isolation: isolate;
+  contain: layout style;
+}
+
+.spider-effects,
+.spider-effects * {
+  pointer-events: none !important;
+  user-select: none;
+}
+
+.spider-effect-card {
+  position: absolute;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 0 5px #ffe1a450) drop-shadow(0 7px 9px #130a2280);
+}
+
+.spider-effects .spider-effect-card > .card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 1;
+  transform: none;
+  transition: none;
+  animation: none;
+  border-color: #f5cf94;
+  box-shadow: inset 0 0 0 1px #f9dba833, 0 0 11px #edbd6b38;
+}
+
+.spider-effect-gather-glow,
+.spider-effect-slot-glow,
+.spider-effect-ring,
+.spider-effect-spark,
+.spider-effect-trail,
+.spider-effect-confetti {
+  position: absolute;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.spider-effect-gather-glow {
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ffe0a54a 0%, #bd83bf2c 40%, transparent 72%);
+  z-index: 1;
+}
+
+.spider-effect-slot-glow {
+  border: 2px solid #ffe4a8;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #ffdfa42b, #c891d22b);
+  box-shadow: 0 0 16px #ffd28caa, 0 0 38px #c18cd66b, inset 0 0 16px #ffe5b755;
+  z-index: 80;
+}
+
+.spider-effect-ring {
+  z-index: 81;
+  border-radius: 50%;
+  border: 1px solid #ffe3a9;
+  box-shadow: 0 0 12px #f5c57d88, inset 0 0 7px #edc8f455;
+}
+
+.spider-effect-spark,
+.spider-effect-trail {
+  z-index: 82;
+  color: #ffe6ad;
+  font-family: Georgia, serif;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 0 5px #fff0c5, 0 0 13px #e2b373;
+}
+
+.spider-effect-spark--purple {
+  color: #ddb9ef;
+  text-shadow: 0 0 5px #f1d8ff, 0 0 13px #c493df;
+}
+
+.spider-effect-trail {
+  z-index: 20;
+}
+
+.spider-effect-victory {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #251331cc 0%, #160b23a6 38%, #170d1f66 65%, transparent);
+}
+
+.spider-effect-starburst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(92vw, 900px);
+  aspect-ratio: 1;
+  opacity: .55;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #ffdf9c2e 0%, #d8a3e92e 23%, transparent 64%),
+    repeating-conic-gradient(from 0deg, transparent 0deg 11deg, #f9d69c17 12deg 14deg, transparent 15deg 30deg);
+  mask-image: radial-gradient(circle, #000 0%, #000 28%, transparent 69%);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, #000 28%, transparent 69%);
+}
+
+.spider-effect-inscription {
+  position: relative;
+  text-align: center;
+  color: #ffe3a8;
+  padding: 22px 38px 24px;
+  border-top: 1px solid #e3bf805c;
+  border-bottom: 1px solid #e3bf805c;
+  background: radial-gradient(ellipse, #34213d6b, transparent 72%);
+  text-shadow: 0 0 17px #dcaf6773, 0 3px 10px #14091e;
+}
+
+.spider-effect-ornament {
+  margin-bottom: 9px;
+  font: 25px Georgia, serif;
+  letter-spacing: 14px;
+  padding-left: 14px;
+  color: #eed3a2;
+}
+
+.spider-effect-title {
+  font: 600 clamp(31px, 5.4vw, 70px) "STKaiti", "KaiTi", "Noto Serif SC", serif;
+  letter-spacing: .2em;
+  padding-left: .2em;
+}
+
+.spider-effect-subtitle {
+  margin-top: 11px;
+  font: clamp(15px, 2.3vw, 27px) Georgia, serif;
+  letter-spacing: .32em;
+  padding-left: .32em;
+  color: #f7dca8;
+}
+
+.spider-effect-caption {
+  margin-top: 13px;
+  font: 12px "Microsoft YaHei", "PingFang SC", sans-serif;
+  letter-spacing: .24em;
+  padding-left: .24em;
+  color: #d1b9db;
+}
+
+.spider-effect-confetti {
+  z-index: 105;
+  color: #ffe4a8;
+  font-family: Georgia, serif;
+  line-height: 1;
+  text-shadow: 0 0 7px #f8ce80a6;
+}
+
+.spider-effect-confetti--purple {
+  color: #d4a5e9;
+  text-shadow: 0 0 7px #d9a2f08c;
+}
+
+.spider-effects--still .spider-effect-starburst {
+  opacity: .25;
+}
+
+@media (max-height: 460px) {
+  .spider-effect-inscription {
+    padding: 14px 28px 16px;
+  }
+
+  .spider-effect-ornament {
+    margin-bottom: 4px;
+    font-size: 20px;
+  }
+
+  .spider-effect-title {
+    font-size: clamp(27px, 5vw, 43px);
+  }
+
+  .spider-effect-subtitle {
+    margin-top: 7px;
+    font-size: 18px;
+  }
+
+  .spider-effect-caption {
+    margin-top: 8px;
+    font-size: 10px;
+  }
+}
+
+/* Deal flights sit outside the scrolling tableau, so their path stays visible. */
+.is-dealing .tableau { cursor: wait; }
+.is-dealing #deal-button, .is-dealing #hint-button { opacity: .5; }
+
+.card.dealing-target {
+  visibility: hidden !important;
+}
+
+.spider-deal-flight {
+  position: absolute;
+  transform-origin: center;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 8px 9px #10091e80);
+}
+
+.spider-deal-effects .spider-deal-flight > .card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: none;
+  animation: none;
+}

@@ -1,0 +1,126 @@
+/* The title stays in the DOM; the rotating planet remains the live WebGL scene. */
+#title-screen {
+  --title-serif: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  --title-width: clamp(300px, 35.5vw, 680px);
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  background: linear-gradient(90deg, #fff2dc 0%, #fff2dcf5 25%, #fff2dccb 36%, #fff2dc32 47%, transparent 57%);
+}
+#title-screen .title-side {
+  width: var(--title-width);
+  min-height: 100%;
+  margin-left: max(3.8vw, env(safe-area-inset-left));
+  padding: 5vh 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+}
+#title-screen .title-blossom { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: #ac433d; }
+#title-screen .title-blossom svg { width: 34px; height: 34px; transform: rotate(-15deg); }
+#title-screen .title-blossom span { width: 42px; height: 1px; background: linear-gradient(90deg, #d4a455, transparent); }
+#title-screen h1 {
+  margin: 0 0 10px;
+  color: #703431;
+  font: 400 clamp(44px, 5.3vw, 102px)/1.18 var(--title-serif);
+  letter-spacing: .065em;
+  white-space: nowrap;
+}
+#title-screen .title-poem { display: block; margin: 0 0 clamp(24px, 4vh, 42px); font: 400 clamp(13px, 1.3vw, 23px)/1.8 var(--title-serif); letter-spacing: .07em; color: #75625e; }
+#title-screen .choose-label { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; color: #78594c; font-size: clamp(11px, 1vw, 16px); }
+#title-screen .choose-label::before, #title-screen .choose-label::after { content: ""; width: 20px; height: 1px; background: #a1a78d; }
+#title-screen .characters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 22px); margin: 0 0 22px; }
+#title-screen .character {
+  position: relative;
+  min-width: 0;
+  padding: 8px 8px 10px;
+  border: 1px solid #cfc8b766;
+  border-radius: 6px;
+  background: #fff4e2ef;
+  box-shadow: 0 1px 2px #574d3210;
+  transition: border-color .18s, background .18s, box-shadow .18s, transform .18s;
+}
+#title-screen .character:hover { border-color: #ab7152; background: #fffaf2bf; transform: translateY(-2px); }
+#title-screen .character.selected { border-color: #aa4c3c; background: #ffecd0; box-shadow: inset 0 0 0 1px #aa4c3c; }
+#title-screen .portrait {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background-image: url('/src/assets/character-portraits.webp'), radial-gradient(ellipse at 30% 80%, #cdd6bd70, transparent 75%);
+  background-size: 300% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: 0 0, 0 0;
+  clip-path: inset(0 3%);
+}
+#title-screen .portrait.pink { background-position: 50% 0, 0 0; background-image: url('/src/assets/character-portraits.webp'), radial-gradient(ellipse at 40% 80%, #edc6c170, transparent 75%); }
+#title-screen .portrait.blue { background-position: 100% 0, 0 0; background-image: url('/src/assets/character-portraits.webp'), radial-gradient(ellipse at 50% 80%, #cbd5af70, transparent 75%); }
+#title-screen .character strong { display: block; margin: 10px 0 0; color: #4c3a45; font: 400 clamp(15px, 1.45vw, 26px)/1.4 var(--title-serif); }
+#title-screen .selection-blossom { position: absolute; top: 7px; right: 7px; color: #ba4e41; opacity: 0; transition: opacity .18s; }
+#title-screen .selection-blossom svg { width: clamp(19px, 1.8vw, 32px); height: auto; }
+#title-screen .selected .selection-blossom { opacity: 1; }
+#title-screen .start {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 56px;
+  padding: clamp(13px, 1.6vh, 21px) clamp(18px, 2vw, 36px);
+  border: 1px solid #bd9059;
+  border-radius: 5px;
+  background: linear-gradient(115deg, #ac4437, #813432);
+  box-shadow: inset 0 1px 2px #f9d99885, 0 2px 4px #582e2b22;
+  font: 400 clamp(19px, 1.9vw, 32px)/1.45 var(--title-serif);
+  letter-spacing: .08em;
+}
+#title-screen .start:hover { background: linear-gradient(115deg, #bd5140, #903c36); }
+#title-screen .start > span { font: 300 1.4em/1 system-ui, sans-serif; transition: transform .18s; }
+#title-screen .start:hover > span { transform: translateX(4px); }
+#title-screen .continue { align-self: flex-start; min-height: 44px; padding: 12px 0 0; border: 0; background: transparent; font-size: 12px; letter-spacing: .08em; color: #7c806b; }
+#title-screen #load-status { margin-top: 8px; font-size: 12px; line-height: 1.7; color: #946953; }
+#title-screen #load-status:empty { display: none; }
+#title-sound { position: absolute; top: max(28px, env(safe-area-inset-top)); right: max(28px, env(safe-area-inset-right)); display: grid; place-items: center; width: clamp(44px, 4vw, 68px); height: clamp(44px, 4vw, 68px); padding: 10px; border: 1.5px solid #b88c58; border-radius: 50%; color: #813c36; background: #faf6eae8; }
+#title-sound svg { width: 85%; height: 85%; }
+#title-sound .sound-muted, #title-sound[aria-pressed="false"] .sound-waves { display: none; }
+#title-sound[aria-pressed="false"] .sound-muted { display: block; }
+
+@media (max-height: 650px) {
+  #title-screen .title-side { padding-top: 22px; padding-bottom: 22px; }
+  #title-screen .title-blossom { margin-bottom: 6px; }
+  #title-screen .title-blossom svg { width: 26px; height: 26px; }
+  #title-screen h1 { font-size: clamp(36px, 5vw, 68px); }
+  #title-screen .title-poem { margin-bottom: 18px; font-size: 13px; }
+  #title-screen .characters { margin-bottom: 15px; }
+}
+@media (max-height: 450px) {
+  #title-screen { --title-width: clamp(260px, 35.5vw, 360px); }
+  #title-screen .title-side { padding: 16px 0; margin-left: max(4vw, env(safe-area-inset-left)); }
+  #title-screen .title-blossom { display: none; }
+  #title-screen h1 { margin-bottom: 5px; font-size: clamp(32px, 4.8vw, 43px); }
+  #title-screen .title-poem { margin-bottom: 13px; font-size: 11px; }
+  #title-screen .choose-label { margin-bottom: 8px; font-size: 10px; }
+  #title-screen .characters { gap: 9px; margin-bottom: 12px; }
+  #title-screen .character { padding: 5px 5px 6px; }
+  #title-screen .character strong { margin-top: 4px; font-size: 14px; }
+  #title-screen .start { min-height: 44px; padding: 9px 17px; font-size: 18px; }
+  #title-screen .continue { min-height: 32px; padding-top: 8px; font-size: 11px; }
+  #title-screen #load-status { margin-top: 4px; font-size: 10px; }
+  #title-sound { top: max(15px, env(safe-area-inset-top)); right: max(18px, env(safe-area-inset-right)); }
+}
+/* A narrow mouse-controlled window remains usable in portrait too. */
+@media (max-width: 650px) and (min-height: 451px) {
+  #title-screen { --title-width: min(86vw, 400px); background: linear-gradient(90deg, #fff2dcf5, #fff2dcba 65%, #fff2dc44); }
+  #title-screen .title-side { margin-left: 7vw; }
+  #title-screen h1 { font-size: clamp(38px, 10vw, 62px); }
+  #title-screen .title-poem { font-size: 13px; }
+  #title-screen .character strong { font-size: 18px; }
+  #title-screen .start { font-size: 22px; }
+}
+@media (max-height: 350px) {
+  #title-screen .title-side { padding-top: 12px; padding-bottom: 12px; }
+  #title-screen .title-poem { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #title-screen button, #title-screen .start > span { transition: none; }
+}

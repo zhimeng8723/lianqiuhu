@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"><meta name="theme-color" content="#263d3e"><title>巨兽进化 · Monster Rise</title><link rel="stylesheet" href="./style.css?v=direct-start1">
+
+</head>
+<body>
+  <canvas id="game" tabindex="-1" aria-label="巨兽进化三维游戏场景"></canvas>
+  <div id="loading">正在载入月亮桥…</div>
+  <div id="hud" hidden>
+    <div class="top-left">
+      <div class="brand-mini">巨兽进化 <span id="render-label"></span></div>
+      <div class="vitals"><div class="portrait">▲<span>◉ ◉</span></div><div class="vital-bars"><div class="vital-label"><b id="stage-name">小型生物</b><span id="health-text">100 / 100</span></div><div class="bar health"><i id="health-fill"></i></div><div class="vital-label energy-label"><span>进化能量</span><span id="energy-text"></span></div><div class="bar energy"><i id="energy-fill"></i></div></div></div>
+      <div class="threat-row"><span>人类警戒</span><span id="threat-dots" aria-label="六星警戒">☆ ☆ ☆ ☆ ☆ ☆</span></div><div id="wanted-status" role="status">无人关注</div>
+      <div id="destruction-chain" role="group" aria-label="破坏连锁" hidden><div class="chain-heading"><b id="destruction-chain-count"></b><span id="destruction-chain-name"></span><span id="destruction-chain-time" aria-hidden="true"></span></div><small id="destruction-chain-detail"></small><div class="chain-track" aria-hidden="true"><i id="destruction-chain-fill"></i></div></div>
+      <span id="destruction-chain-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+    </div>
+    <div id="target-label" hidden><b id="target-name"></b><span id="target-hint"></span><small id="target-health"></small></div>
+    <div id="landmark-leader" hidden aria-hidden="true"></div><div id="landmark-label" hidden><span class="landmark-diamond">◆</span><b id="landmark-name">G6 高楼</b><span id="landmark-distance"></span><small id="landmark-hint">最终目标 · 金色光柱下的高塔</small></div>
+    <div id="landmark-direction" hidden><span id="landmark-arrow">↑</span><b>◆ G6 高楼 <span id="landmark-direction-distance"></span></b><small id="landmark-direction-hint">最终目标 · 寻找金色光柱与箭头</small></div>
+    <div class="top-right"><div class="mini-map"><canvas id="minimap" width="180" height="180" aria-label="以怪兽为中心、半径100米的小地图：金色方块为补给营地，金色菱形为G6 高楼，红点为敌军"></canvas><span>N</span></div><div class="map-legend">■ 补给 · ◆ G6 高楼</div><div class="small-buttons"><button id="sound" title="切换声音" aria-label="切换声音">♪</button><button id="pause" title="暂停" aria-label="暂停">Ⅱ</button></div></div>
+    <div id="objective" role="group" aria-label="当前目标" hidden><span id="objective-icon" aria-hidden="true">↑</span><div class="objective-copy"><div class="objective-heading"><small id="objective-stage"></small><b id="objective-title"></b><span id="objective-progress"></span></div><span id="objective-hint"></span></div><div class="objective-track" aria-hidden="true"><i id="objective-fill"></i></div></div>
+    <span id="objective-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+    <div id="guardian-health" role="group" aria-label="最终目标：击败光之巨人" hidden><div><b id="guardian-name">光之巨人</b><span id="guardian-health-text"></span><span id="guardian-goal">击败获胜</span></div><div class="guardian-track"><i id="guardian-health-fill"></i></div><small id="guardian-tactic" hidden></small></div>
+    <div id="evolution" hidden><small>EVOLUTION</small><strong id="evolution-name">野兽</strong><span>你，正在变得不可阻挡。</span></div>
+    <div id="victory-closeup" hidden role="status"><small>光之巨人已击败</small><strong>城市，属于你了。</strong></div>
+    <div id="toast" role="status"></div><div id="float-layer"></div><div id="hurt-vignette"></div>
+    <div id="respawn-transition" hidden aria-hidden="true"><span>回到桥心，重新成长。</span></div>
+    <div id="controls"><div id="joystick" aria-label="移动摇杆"><div class="stick-arrows">⌃</div><div id="knob"></div><span>移动</span></div>
+      <div id="active-skills" role="group" aria-label="已学会的主动技能" hidden><div class="active-skill-buttons"><button id="active-heal" class="active-skill" data-active-skill="heal" aria-label="释放回血技能" hidden><span class="active-skill-icon" aria-hidden="true">✚</span><b>回血 <small>I</small></b><span class="active-skill-state">就绪</span><kbd class="mouse-only">Q</kbd><i aria-hidden="true"></i></button><button id="active-shield" class="active-skill" data-active-skill="shield" aria-label="释放护盾技能" hidden><span class="active-skill-icon" aria-hidden="true">⬡</span><b>护盾 <small>I</small></b><span class="active-skill-state">就绪</span><kbd class="mouse-only">E</kbd><i aria-hidden="true"></i></button></div><div id="active-shield-status" hidden><span></span><div><i></i></div></div><small class="active-skill-hint mouse-only">Q / E 释放 · Tab 显示鼠标</small><span id="active-skill-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span></div>
+      <div class="actions"><button id="skill" class="action skill" aria-label="践踏技能"><svg viewBox="0 0 40 40"><path d="M12 8h10l4 17H11zM8 31l-5 4m28-4 6 4M20 33v5"/></svg><span>践踏</span><kbd class="mouse-only">右键</kbd><i></i><em></em></button><button id="attack" class="action attack" aria-label="攻击"><svg viewBox="0 0 40 40"><path d="M14 6L4 31l10-8L23 4l-8 24 10-9L33 6l-8 26 9-9"/></svg><span>攻击</span><kbd class="mouse-only">左键</kbd></button><button id="dash" class="action dash" aria-label="冲刺"><svg viewBox="0 0 40 40"><path d="M23 4L9 23h10l-3 13 17-21H22z"/></svg><span>冲刺</span><kbd class="mouse-only">空格</kbd><i></i><em></em></button></div>
+    </div>
+    <div id="pointer-lock-hint" hidden>点击画面开始操控 · Esc 暂停</div>
+  </div>
+  <section id="menu" hidden></section>
+  <section id="upgrade-panel" class="overlay modal" hidden><div class="modal-content upgrade-content"><div class="eyebrow">ADAPT. EVOLVE. DOMINATE.</div><h2>选择进化能力</h2><p>选择一项能力；主动技能学会后，点击按钮释放。</p><div id="upgrade-cards"></div><small>世界已暂停 · 选择后继续</small><div id="upgrade-input-hint" class="help" role="status" aria-live="polite">松开攻击并移动鼠标后选择 · 或按 Tab、Enter</div></div></section>
+  <section id="pause-panel" class="overlay modal" hidden><div class="modal-content pause-content"><div class="pause-heading"><div class="eyebrow">TAKE A BREATH</div><h2>暂停探索</h2><p id="pause-message">城市还在那里，等你变得更强。</p><button id="resume" class="primary">继续探索 ↗</button><button id="restart-pause" class="secondary">重新开始</button><div class="help"><div class="touch-only">左侧摇杆移动 · 右侧按钮攻击、践踏与冲刺<br>拖动画面空白处环视</div><div class="mouse-only">WASD / 方向键移动 · 鼠标移动环视<br>左键攻击 · 右键践踏 · 空格冲刺<br>Esc 暂停并释放鼠标 · J / K 也可攻击 / 践踏</div></div></div><div class="pause-missions"><div class="route-caption">当前目标 <span id="pause-objective-progress"></span></div><b id="pause-objective-title"></b><p id="pause-objective-detail"></p><ol id="pause-objectives" class="objective-route" aria-label="进化目标与当前阶段"></ol></div></div></section>
+  <section id="result-panel" class="overlay modal" hidden><div class="modal-content result-content"><div id="result-tag" class="eyebrow">END OF THE RUN</div><h2 id="result-title"></h2><p id="result-message"></p><div id="result-stats"></div><p>打开游戏助手，选择「返回月亮桥」结算本局。</p></div></section>
+  <div id="rotate" hidden><div>↻</div><h2>横过来，世界更辽阔</h2><p>请旋转手机，以横屏探索。</p></div>
+  <script type="importmap">
+    {"imports":{
+      "./src/ui.js":"./src/ui.js?v=rebirth1",
+      "./src/audio.js":"./src/audio.js?v=original-film1",
+      "./src/render-config.js":"./src/render-config.js?v=touch-debris1",
+      "./src/render.js":"./src/render.js?v=scatter1",
+      "./src/visibility.js":"./src/visibility.js?v=scatter1",
+      "./src/collapse.js":"./src/collapse.js?v=scatter1",
+      "./src/demolition.js":"./src/demolition.js?v=scatter1",
+      "./src/batches.js":"./src/batches.js?v=native1",
+      "./src/models.js":"./src/models.js?v=native1",
+      "./src/campus-paint.js":"./src/campus-paint.js?v=scatter1",
+      "./src/camera.js":"./src/camera.js?v=collapse1",
+      "./src/effects.js":"./src/effects.js?v=touch-debris1",
+      "./src/impact-audio.js":"./src/impact-audio.js?v=collapse1",
+      "./src/campus-data.js":"./src/campus-data.js?v=collapse1",
+      "./src/config.js":"./src/config.js?v=3",
+      "./src/player.js":"./src/player.js?v=3",
+      "./src/upgrades.js":"./src/upgrades.js?v=3",
+      "./src/monster-animation.js":"./src/monster-animation.js?v=3",
+      "./src/campus-world.js":"./src/campus-world.js?v=2",
+      "./src/campus-scene.js":"./src/campus-scene.js?v=scatter1"
+    }}
+  </script>
+  <script type="module" src="./src/main.js?v=direct-start1"></script>
+</body></html>

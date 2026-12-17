@@ -1,0 +1,11 @@
+:host {
+  all: initial; position: fixed; inset: 0; z-index: 2147483646; pointer-events: none;
+  color-scheme: light; font: 14px/1.45 system-ui, "Microsoft YaHei", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.game-guide-layer[data-state="open"] { pointer-events: auto; }
+.game-assistant-reveal { opacity: .9; }
+.game-assistant-reveal::before { background: #173b34db; }

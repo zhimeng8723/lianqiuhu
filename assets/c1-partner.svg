@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="608" viewBox="0 0 196 608">
+  <defs>
+    <linearGradient id="night" x2="0" y2="1">
+      <stop stop-color="#081327"/><stop offset=".46" stop-color="#12335b"/>
+      <stop offset=".85" stop-color="#25133d"/><stop offset="1" stop-color="#090e26"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="0" y1="0" x2=".35" y2="1">
+      <stop stop-color="#edffff"/><stop offset=".32" stop-color="#35fff8"/>
+      <stop offset=".66" stop-color="#388fff"/><stop offset="1" stop-color="#ff58d7"/>
+    </linearGradient>
+    <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 7h14M7 0v14" stroke="#89cfff" opacity=".13"/>
+    </pattern>
+    <path id="trace" d="M40 423v32l38 38v30l-29 29v25M56 430v17l36 36v45L65 555v22M72 424v15l34 34v62l-24 24v18M88 416v16l32 32v80l-21 21v12M114 427l21 21v98l-19 19v12M128 418l22 22v76l28 28v32"/>
+    <path id="chip" d="M45 308h106v106H45zM57 320h82v82H57z"/>
+    <path id="pad" d="M59 329q-18 1-23 22l-9 37q-4 20 10 23 11 3 27-18l8-9h52l8 9q16 21 27 18 14-3 10-23l-9-37q-5-21-23-22z"/>
+  </defs>
+  <path fill="url(#night)" d="M0 0h196v608H0z"/>
+  <path fill="url(#grid)" d="M0 0h196v608H0z"/>
+  <g fill="none" stroke="url(#pulse)">
+    <path stroke-width="3" d="M9 31 31 9h156v568l-22 22H9z"/>
+    <path d="M17 79V35l18-18h42m100 513v43l-18 18h-34"/>
+  </g>
+  <g fill="#62fff4" transform="translate(7 0) skewX(-6)">
+    <path d="M115 43H65L45 63v55l20 20h50v-22H75l-7-7V72l7-7h40zM122 60l24-17h18v95h-23V72l-19 12z"/>
+  </g>
+  <path stroke="#42e8ff" stroke-width="3" d="M32 159h80m6 0h9m5 0h4"/>
+  <path stroke="#ff6fcb" stroke-width="3" d="M142 159h22"/>
+  <g fill="none">
+    <circle cx="98" cy="256" r="72" stroke="#65faff" stroke-dasharray="2 6"/>
+    <circle cx="98" cy="256" r="61" stroke="#78fff8" opacity=".38"/>
+    <use href="#trace" stroke="#fd51bd" stroke-width="3"/>
+    <use href="#chip" stroke="#79faff" stroke-width="3"/>
+    <path d="M68 307v-36m15 36v-54m15 54v-36m15 36v-54m15 54v-36" stroke="#9affff" stroke-width="5"/>
+  </g>
+  <!-- A rising koi trails into the controller's circuit board. -->
+  <path fill="url(#pulse)" d="M50 317Q-7 230 130 195q36-8 26 20-12 29-60 37-38 7-39 43l17-16-3 28-21 21-23-9-11-27z"/>
+  <path fill="#fc62c3" d="M58 232q-5-29 29-39l19 10zM87 248q2 29 38 23l-14-26zM45 312l-22-12 7 16 19 5z"/>
+  <path d="M118 202q-9 18 9 33M69 241l15-15 15 1-9 12z" fill="none" stroke="#117098" stroke-width="4"/>
+  <circle cx="139" cy="211" r="6" fill="#103454"/><circle cx="141" cy="209" r="2" fill="white"/>
+  <g fill="#81fff7"><path d="M40 195h10v10H40zM153 174h7v7h-7zM164 261h9v9h-9zM27 476h9v9h-9z"/>
+    <circle cx="98" cy="485" r="5"/><circle cx="150" cy="491" r="5"/></g>
+  <use href="#pad" fill="#07162d" stroke="#188baf" stroke-width="12"/>
+  <use href="#pad" fill="#0b203f" stroke="#e1ffff" stroke-width="6"/>
+  <path d="M62 345v27m-14-14h28" stroke="#6dfff4" stroke-width="9"/>
+  <circle cx="127" cy="364" r="7" fill="#ff74bf"/><circle cx="144" cy="349" r="7" fill="#74fff4"/>
+  <path d="M90 356h16" stroke="#d8f9ff" stroke-width="4"/>
+  <path fill="#fd69cc" d="M19 560h6v16h-6zM28 560h6v16h-6zM146 561h12v12h-12z"/>
+</svg>

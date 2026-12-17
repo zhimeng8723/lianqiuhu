@@ -1,0 +1,33 @@
+#render-debug {
+  position: absolute;
+  z-index: 12;
+  top: calc(var(--top) + 90px);
+  left: var(--left);
+  max-width: calc(100% - 2rem);
+  max-height: 65%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #ffffff40;
+  border-radius: 8px;
+  padding: 5px 9px;
+  background: #101e20ed;
+  color: #f3f5f0;
+  font: 12px/1.45 ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+#render-debug summary { position: sticky; top: 0; background: #101e20; cursor: pointer; color: #a3e9d1; }
+#render-debug pre { font: inherit; margin: 5px 0 0; }
+.render-flight-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin: 4px 0; }
+.render-flight-controls button {
+  min-height: 36px;
+  border: 1px solid #a3e9d175;
+  border-radius: 6px;
+  padding: 0 10px;
+  background: #1c3d3d;
+  color: inherit;
+}
+#render-flight-result { white-space: pre; padding: 4px 0 7px; border-bottom: 1px solid #ffffff40; }
+@media (pointer: coarse) {
+  #render-debug { top: var(--top); left: 50%; width: max-content; transform: translateX(-50%); max-height: 60%; font-size: 11px; }
+  #render-debug:has(#render-flight-result:not([hidden])) { max-height: calc(100% - var(--top) - 8px); }
+}

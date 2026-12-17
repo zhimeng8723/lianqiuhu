@@ -1,0 +1,12 @@
+Asset: starfall-nebula.webp
+Generation mode: built-in image_gen tool, 2026-10-23.
+Original generated image: 1672x941 PNG, compressed to 2048x1152 WebP, quality 84.
+Original concept: supplied user images establish cinematic space-combat mood only; this texture contains original sky artwork, no copied ships or HUD.
+
+Final prompt:
+Use case: stylized-concept
+Asset type: high quality opaque background texture for a realtime cinematic space combat video game.
+Primary request: Create a magnificent deep space nebula starfield in cinematic realistic space photography style. A flowing, finely detailed band of electric blue / steel cyan nebula clouds sweeps diagonally across a mostly very dark navy and black starfield. A restrained orange gold ionized nebula cloud at far upper right. Rich layered wisps and interstellar dust, tiny crisp distant stars of varied brightness, a few subtle bright blue stars.
+Composition: wide landscape 16:9, stars and clouds only; dark clean center with readable contrast for foreground spacecraft. Texture should feel vast and dimensional and work as a slowly moving distant sky plane. No nearby objects.
+Lighting: luminous thin nebula edges against black space, high cinematic dynamic range while preserving large dark areas, mature blockbuster visual direction.
+Constraints: no spacecraft, no ships, no planets, no asteroids, no space stations, no explosions, no UI, no HUD, no reticle, no text, no logos, no watermark. Entirely original sky artwork. Output a single 2048x1152 image.

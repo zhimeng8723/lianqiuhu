@@ -1,0 +1,16 @@
+node_modules/
+dist/
+artifacts/
+.render-check/
+*.log
+.env
+.env.*
+!.env.example
+__pycache__/
+
+# Local scene research and source media
+/references/
+/场景校核.md
+
+# Local IDE settings
+/.idea/

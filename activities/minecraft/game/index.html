@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#333333">
+  <meta name="description" content="方境 BLOCKLANDS：探索、采集、制作与建造的方块世界。支持单人和多人房间，电脑和手机均可游玩。">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon-C2pCLlLc.svg">
+
+  <title>方境 · BLOCKLANDS</title>
+  <script type="module" crossorigin src="./assets/index-BIUhLHBY.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CR5xzqFQ.css">
+</head>
+<body>
+  <canvas id="world-canvas" aria-label="方境三维方块世界"></canvas>
+  <div id="scene-shade" class="scene-shade"></div>
+  <div id="loading" class="loading-screen"><div class="loading-cube" aria-hidden="true">▧</div><span>正在准备方块世界</span><small>加载地形…</small></div>
+  <div id="fatal" class="modal-layer" hidden><section class="dialog"><h2>世界还没准备好</h2><p id="fatal-message"></p><button class="primary" onclick="location.reload()">重新加载</button></section></div>
+  <div id="orientation-hint" class="touch-only" role="status">请将手机横过来，横屏体验更佳</div>
+
+  <main id="home" hidden>
+    <section class="home-copy">
+      <div class="title-lockup">
+        <h1 aria-label="方境 BLOCKLANDS"><span id="title-logo">BLOCKLANDS</span></h1>
+        <div class="title-subtitle">方 境</div><span class="title-splash">从第一块木头开始！</span>
+      </div>
+      <div class="main-menu">
+        <button id="start-button" class="primary start-button"><span id="start-label">单人游戏</span></button>
+        <button id="multiplayer-button" class="secondary">多人游戏</button>
+        <button id="world-settings-button" class="secondary">世界选项…</button>
+        <div class="menu-button-row"><button class="secondary sound-button menu-sound" aria-label="切换声音" title="切换声音"></button><button id="help-button" class="secondary">操作指南…</button></div>
+        <button id="mods-button" class="secondary mod-link">模组与工坊 <span class="mod-count">01</span></button>
+        <p id="save-note" class="save-note">新世界已就绪</p>
+      </div>
+    </section>
+    <footer class="home-footer"><span>方境 · 方块沙盒</span><span id="seed-caption">种子 · 2026</span><span class="footer-credit">探索，从脚下开始</span></footer>
+  </main>
+
+  <div id="hud" hidden>
+    <div class="hud-top">
+      <div id="debug-panel" hidden><strong id="mode-label">生存模式</strong><span id="coordinates">X 0 · Y 0 · Z 0</span><span id="biome-label"></span><span id="chunk-label"></span><span id="day-label">第 1 天</span><span id="fly-hint">F · 切换飞行</span><small>F3 · 隐藏世界信息</small></div>
+      <span id="multiplayer-badge" class="multiplayer-badge" hidden></span><div class="hud-actions"><button id="inventory-button" class="icon-button inventory-button" aria-label="打开背包" title="背包（E）">▦</button><button id="pause-button" class="icon-button" aria-label="游戏菜单" title="游戏菜单（Esc）">Ⅱ</button></div>
+    </div>
+    <div id="touch-look" aria-hidden="true"></div>
+    <div id="crosshair" aria-hidden="true"><span></span><span></span></div>
+    <div id="target-label"></div><div id="mine-progress" aria-hidden="true"><i></i></div>
+    <div class="hotbar-wrap">
+      <div id="pickup-notice" role="status" aria-live="polite"></div>
+      <div id="selected-name">草方块</div>
+      <div id="survival-vitals">
+        <div class="vital-row secondary-vitals"><span id="armor-icons" class="vital-icons" aria-label="护甲"></span><span id="air-icons" class="vital-icons" aria-label="剩余空气"></span></div>
+        <div class="vital-row"><span id="health-icons" class="vital-icons" aria-label="生命"></span><span id="food-icons" class="vital-icons" aria-label="饱食"></span></div>
+        <span id="health-value" class="sr-only">20/20</span><span id="food-value" class="sr-only">20/20</span><span id="armor-value" class="sr-only"></span><meter id="food-meter" class="sr-only" min="0" max="20" value="20" aria-label="饱食"></meter><meter id="air-meter" class="sr-only" min="0" max="10" value="10" aria-label="空气"></meter>
+      </div>
+      <div id="hotbar" role="group" aria-label="快捷物品栏"></div>
+    </div>
+    <div class="touch-only touch-controls"><div id="joystick" aria-label="移动摇杆"><div class="joystick-guide" aria-hidden="true">✛</div><div id="joystick-knob"></div></div><div class="touch-actions"><button id="touch-mine" aria-label="按住挖掘或攻击"><span>⛏</span><small>挖掘</small></button><button id="touch-place" aria-label="放置或使用物品"><span>▣</span><small>使用</small></button><button id="touch-jump" aria-label="跳跃"><span>↑</span><small>跳跃</small></button></div></div>
+  </div>
+  <div id="hurt-overlay" aria-hidden="true"></div><div id="survival-guide" hidden></div>
+  <div id="toast" role="status" aria-live="polite"></div><div id="item-tooltip" role="tooltip" hidden></div>
+
+  <div id="pause-modal" class="modal-layer pause-layer" hidden>
+    <section class="dialog pause-dialog" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <h2 id="pause-title">游戏菜单</h2><p id="pause-description">游戏已暂停</p>
+      <button id="resume-button" class="primary">返回游戏</button><button id="save-button" class="secondary">保存进度</button><button id="return-button" class="secondary">保存并返回标题</button>
+      <button id="multiplayer-return" class="secondary" hidden>查看联机房间</button><button id="multiplayer-leave" class="secondary" hidden>离开房间</button>
+      <div class="pause-stats"><span id="pause-world-info"></span><span id="pause-save-status">自动保存已开启</span></div>
+    </section>
+  </div>
+
+  <div id="multiplayer-modal" class="modal-layer multiplayer-layer" hidden>
+    <section class="dialog multiplayer-dialog" role="dialog" aria-modal="true" aria-labelledby="multiplayer-title" aria-describedby="multiplayer-description">
+      <div class="dialog-heading"><h2 id="multiplayer-title">多人游戏</h2><button id="multiplayer-close" class="close-button" aria-label="关闭联机面板">×</button></div>
+      <p id="multiplayer-description">多人创造建造，实时同步位置与方块。创建房间邀请朋友，或加入公开房间，集结后由房主开始游戏。</p>
+      <p id="multiplayer-status" class="multiplayer-status" role="status" aria-live="polite">连接后即可查看当前房间。</p>
+      <div id="multiplayer-lobby">
+        <div id="multiplayer-connect-controls" class="multiplayer-connect-controls" role="group" aria-label="连接联机服务">
+          <label for="multiplayer-name">玩家昵称<input id="multiplayer-name" type="text" maxlength="20" autocomplete="nickname" placeholder="输入昵称" required></label>
+          <button id="multiplayer-connect" class="primary" type="button">连接联机服务</button>
+        </div>
+        <div class="multiplayer-section-heading"><h3>公开房间</h3><button id="multiplayer-refresh" class="secondary" disabled>刷新列表</button></div>
+        <ul id="multiplayer-room-list" class="multiplayer-room-list" aria-label="当前公开房间"><li class="multiplayer-empty">连接后即可查看当前房间。</li></ul>
+        <div id="multiplayer-create-controls" class="multiplayer-create-controls" role="group" aria-label="创建房间">
+          <h3>创建房间</h3><div class="multiplayer-create-fields"><label for="multiplayer-room-name">房间名称<input id="multiplayer-room-name" type="text" maxlength="30" placeholder="一起建造新世界" required></label><label for="multiplayer-max-players">人数上限<select id="multiplayer-max-players"><option value="2">2 人</option><option value="4" selected>4 人</option><option value="8">8 人</option></select></label><button id="multiplayer-create" class="primary" type="button" disabled>创建房间</button></div>
+          <small>新房间使用独立的世界，不会替换本机的单人存档。</small>
+        </div>
+      </div>
+      <div id="multiplayer-room" hidden>
+        <div class="multiplayer-room-heading"><h3 id="multiplayer-current-name">我的房间</h3><span id="multiplayer-current-count"></span></div><p id="multiplayer-room-code"></p>
+        <ul id="multiplayer-member-list" class="multiplayer-member-list" aria-label="房间成员"></ul>
+        <p id="multiplayer-waiting">等待房主开始游戏…</p>
+        <div class="multiplayer-room-actions"><button id="multiplayer-start" class="primary" hidden>开始游戏</button><button id="multiplayer-resume" class="primary" hidden>返回游戏</button><button id="multiplayer-room-leave" class="secondary">离开房间</button></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="inventory-modal" class="modal-layer inventory-layer" hidden>
+    <section id="inventory-shell" class="inventory-shell" role="dialog" aria-modal="true" aria-labelledby="inventory-title">
+      <div class="dialog inventory-dialog">
+        <div class="dialog-heading"><h2 id="inventory-title">背包</h2><button class="close-button" data-close="inventory-modal" aria-label="关闭背包">×</button></div>
+        <p id="inventory-description" class="sr-only"></p>
+        <div class="inventory-toolbar"><button id="recipe-book-toggle" class="book-toggle secondary" aria-controls="recipe-book" aria-expanded="false" title="打开配方书">配方书</button><div class="inventory-tabs" role="tablist" aria-label="背包功能"><button role="tab" data-inventory-tab="items" aria-selected="true">背包</button><button role="tab" data-inventory-tab="craft" aria-selected="false">合成</button><button role="tab" data-inventory-tab="smelt" aria-selected="false">熔炉</button></div></div>
+        <div id="inventory-profile" class="inventory-profile">
+          <div class="player-preview"><div class="equipment-column"><span class="slot-caption">胸甲</span><div id="armor-slot" class="equipment-slot preview-slot" role="img" aria-label="未装备胸甲"></div></div><div id="inventory-avatar" aria-label="角色装备预览"></div></div>
+          <div id="crafting-preview" class="crafting-preview">
+            <h3 id="craft-recipe-name">合成</h3><div class="crafting-diagram"><div id="craft-grid" class="craft-grid" aria-label="当前配方材料"><div class="preview-slot"></div><div class="preview-slot"></div><div class="preview-slot"></div><div class="preview-slot"></div></div><span class="craft-arrow" aria-hidden="true">➜</span><div id="craft-output" class="preview-slot output-slot" aria-label="合成结果"></div></div>
+            <div class="crafting-action"><button id="craft-action" class="secondary" disabled>制作</button><small id="craft-requirement">打开配方书选择配方</small></div>
+          </div>
+        </div>
+        <div id="inventory-smelt-pane" class="furnace-pane" hidden>
+          <div class="furnace-diagram"><div class="furnace-stack"><div id="furnace-input" class="preview-slot" aria-label="烧炼原料"></div><span id="furnace-flame" aria-label="烧炼状态">♨</span><div id="furnace-fuel" class="preview-slot" aria-label="燃料"></div></div><div class="furnace-arrow"><span aria-hidden="true">➜</span><progress id="furnace-progress" max="1" value="0" aria-label="烧炼进度"></progress></div><div id="furnace-output" class="preview-slot output-slot" aria-label="烧炼结果"></div><div class="furnace-action"><button id="smelt-action" class="secondary" disabled>开始烧炼</button><small id="smelting-description">选择烧炼配方</small></div></div>
+          <div id="furnace-jobs"></div>
+        </div>
+        <div id="inventory-items-pane" class="inventory-pane">
+          <div class="inventory-label"><span>物品栏</span><small id="item-result-count"></small></div>
+          <div id="inventory-filters" class="item-filters"><input id="item-search" type="search" placeholder="搜索物品…" aria-label="搜索物品"><select id="item-category" aria-label="物品分类"><option value="all">全部</option><option value="owned">已拥有</option><option value="block">方块</option><option value="tool">工具</option><option value="food">食物</option><option value="resource">材料</option><option value="armor">护甲</option></select></div>
+          <div id="inventory-grid" role="group" aria-label="背包物品"></div>
+          <div class="inventory-pagination"><button id="inventory-page-prev" class="tiny-button" aria-label="上一页">‹</button><span id="inventory-page-label">1 / 1</span><button id="inventory-page-next" class="tiny-button" aria-label="下一页">›</button></div>
+        </div>
+        <div class="inventory-label quickbar-label"><span>快捷栏</span><span id="inventory-selected">当前：1</span></div><div id="inventory-hotbar" role="group" aria-label="选择快捷栏位置"></div>
+        <div class="inventory-item-actions"><span id="equipped-label">护甲：未装备</span><button id="use-item-button" class="secondary" hidden>使用</button></div>
+        <div class="inventory-footer"><span id="inventory-hover">选择物品</span><span><kbd>E</kbd> / <kbd>Esc</kbd> 返回</span></div>
+      </div>
+      <aside id="recipe-book" class="dialog recipe-book" hidden>
+        <div class="dialog-heading"><h2 id="recipe-book-title">配方书</h2><button id="recipe-book-close" class="close-button" aria-label="收起配方书">×</button></div>
+        <p class="recipe-book-hint">选择配方，查看所需材料</p>
+        <div id="inventory-craft-pane"><div id="crafting-recipes" class="recipe-list"></div></div>
+        <div id="recipe-book-smelt-pane"><div id="smelting-recipes" class="recipe-list" hidden></div></div>
+        <div class="recipe-book-legend"><span class="available-dot"></span> 可制作 <span class="missing-dot"></span> 缺少材料或工作台</div>
+      </aside>
+    </section>
+  </div>
+
+  <div id="chest-modal" class="modal-layer" hidden><section class="dialog chest-dialog" role="dialog" aria-modal="true" aria-labelledby="chest-title"><div class="dialog-heading"><h2 id="chest-title">箱子</h2><button class="close-button" data-close="chest-modal" aria-label="关闭箱子">×</button></div><p>点击箱内物品取回，或存入手中物品。</p><div id="chest-content"></div><p id="chest-empty">箱子还是空的。</p><button id="chest-store" class="secondary">存入手中物品</button></section></div>
+  <div id="death-modal" class="modal-layer death-layer" hidden><section class="dialog pause-dialog" role="dialog" aria-modal="true" aria-labelledby="death-title"><h2 id="death-title">你倒下了</h2><p id="death-cause">冒险暂时结束</p><p id="death-location">回到原地可以找回掉落物。</p><button id="respawn-button" class="primary">重生</button><button id="death-home" class="secondary">保存并返回标题</button></section></div>
+
+  <div id="settings-modal" class="modal-layer" hidden>
+    <section class="dialog settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="dialog-heading"><h2 id="settings-title">世界选项</h2><button class="close-button" data-close="settings-modal" aria-label="关闭世界选项">×</button></div>
+      <label class="field-label">游戏模式</label><div class="mode-picker" role="group" aria-label="选择游戏模式"><button class="mode-option selected" data-mode="survival" aria-pressed="true">生存模式</button><button class="mode-option" data-mode="creative" aria-pressed="false">创造模式</button></div><p class="field-note">生存：采集与制作。创造：无限材料，按 F 飞行。</p>
+      <label class="field-label" for="seed-input">世界种子</label><div class="seed-input-row"><input id="seed-input" type="text" maxlength="32" value="2026" autocomplete="off"><button id="random-seed" class="secondary" aria-label="随机种子">↻</button></div>
+      <p class="field-note">向远方探索随机群系、石拱、火山与更多奇观。相同种子生成相同地形，沿途自动加载。重新生成会替换本机世界与建造进度。</p><button id="regenerate-button" class="primary">生成新世界</button><button id="confirm-regenerate" class="danger-button" hidden>确定替换当前世界</button>
+    </section>
+  </div>
+  <div id="help-modal" class="modal-layer" hidden>
+    <section class="dialog help-dialog" role="dialog" aria-modal="true" aria-labelledby="help-title"><div class="dialog-heading"><h2 id="help-title">操作指南</h2><button class="close-button" data-close="help-modal" aria-label="关闭操作指南">×</button></div>
+      <div class="help-list"><div><strong>移动与探索</strong><p class="desktop-only"><kbd>WASD</kbd> 移动，鼠标环顾，<kbd>空格</kbd> 跳跃，<kbd>Shift</kbd> 加速。</p><p class="touch-only">左侧摇杆移动，右侧滑动环顾，点击 ↑ 跳跃。多根手指可以同时操作。</p></div><div><strong>挖掘与使用</strong><p class="desktop-only">左键挖掘 / 攻击；右键放置 / 使用。<kbd>R</kbd> 使用，<kbd>Q</kbd> 丢弃。按住 Shift 可在工作台等方块旁搭建。</p><p class="touch-only">按住「挖掘」采集或攻击；「使用」可放置、进食、射箭，或使用工作台、箱子和床。</p></div><div><strong>物品与制作</strong><p><span class="desktop-only"><kbd>E</kbd> 打开背包，1—9 或滚轮切换物品。</span><span class="touch-only">右上角背包按钮打开物品栏，点击底部快捷栏切换物品。</span>打开配方书，选择配方后制作；高级配方需要靠近工作台。熔炉烧炼需要原料和燃料。</p></div><div><strong>从第一块木头开始</strong><p>原木 → 木板与工作台 → 木镐 → 圆石与石镐 → 熔炉炼铁。吃食物补充饥饿，胸甲抵御伤害，火把照亮夜晚。死亡后可回到原地拾回物品。</p></div></div>
+      <button id="debug-toggle" class="secondary">显示 / 隐藏世界信息（F3）</button><div class="tip-box">单人游戏打开菜单或背包时暂停。进度保存在当前浏览器；清理站点数据会删除存档。</div>
+    </section>
+  </div>
+  <div id="mods-modal" class="modal-layer" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="mods-title"><div class="dialog-heading"><h2 id="mods-title">模组与工坊</h2><button class="close-button" data-close="mods-modal" aria-label="关闭模组工坊">×</button></div><p>当前世界已加载的扩展</p><div id="mod-list"></div><div class="tip-box">水晶花园为世界加入薄荷水晶方块，可以像其他方块一样采集和建造。</div></section></div>
+
+
+</body>
+</html>

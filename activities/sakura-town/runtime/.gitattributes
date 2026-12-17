@@ -1,0 +1,2 @@
+# Vite bundles shader strings from the pinned Three.js runtime verbatim.
+assets/sakura-district.js -whitespace
